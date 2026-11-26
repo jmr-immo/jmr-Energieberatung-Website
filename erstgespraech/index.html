@@ -273,9 +273,9 @@ a{color:inherit;text-decoration:none}
         <div class="fn-step active" id="fn-q1">
           <div class="fn-q">Was ist Ihr Vorhaben?</div>
           <div class="fn-opts">
-            <button type="button" class="fn-opt" onclick="fGoalPick('sanieren')"><span class="fn-opt-t"><strong>Bestand sanieren</strong><span class="fn-opt-d">Heizung, Dämmung, Dach, Fenster, Türen und mehr.</span></span><span class="fn-cue">Weiter →</span></button>
-            <button type="button" class="fn-opt" onclick="fGoalPick('invest')"><span class="fn-opt-t"><strong>Kaufen &amp; investieren</strong><span class="fn-opt-d"><span class="fn-prog-line">Gewerbe zu Wohnen (KfW 266)</span><span class="fn-prog-line">Jung kauft Alt (KfW 308)</span></span></span><span class="fn-cue">Weiter →</span></button>
-            <button type="button" class="fn-opt" onclick="fGoalPick('neubau')"><span class="fn-opt-t"><strong>Neu bauen</strong><span class="fn-opt-d">Effizienzhaus mit LCA &amp; KfW-Förderung.</span></span><span class="fn-cue">Weiter →</span></button>
+            <button type="button" class="fn-opt" onclick="fGoalPick('sanieren');fTrackSel('ziel','Bestand sanieren')"><span class="fn-opt-t"><strong>Bestand sanieren</strong><span class="fn-opt-d">Heizung, Dämmung, Dach, Fenster, Türen und mehr.</span></span><span class="fn-cue">Weiter →</span></button>
+            <button type="button" class="fn-opt" onclick="fGoalPick('invest');fTrackSel('ziel','Kaufen & investieren')"><span class="fn-opt-t"><strong>Kaufen &amp; investieren</strong><span class="fn-opt-d"><span class="fn-prog-line">Gewerbe zu Wohnen (KfW 266)</span><span class="fn-prog-line">Jung kauft Alt (KfW 308)</span></span></span><span class="fn-cue">Weiter →</span></button>
+            <button type="button" class="fn-opt" onclick="fGoalPick('neubau');fTrackSel('ziel','Neu bauen')"><span class="fn-opt-t"><strong>Neu bauen</strong><span class="fn-opt-d">Effizienzhaus mit LCA &amp; KfW-Förderung.</span></span><span class="fn-cue">Weiter →</span></button>
           </div>
         </div>
 
@@ -304,6 +304,7 @@ a{color:inherit;text-decoration:none}
             <input type="hidden" name="Ziel" id="fnHZiel">
             <input type="hidden" name="Maßnahme" id="fnHMass">
             <input type="hidden" name="Seite" value="Anzeigen-LP Förder-Check">
+            <input type="hidden" name="_subject" value="Website-Anfrage: Anzeigen-Landingpage Förder-Check">
             <input type="hidden" name="Kampagne" id="fnUtm">
             <div class="cf-turnstile" data-sitekey="0x4AAAAAAE89pf5xM8kY9vmY" style="margin:12px 0"></div>
             <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Bitte leer lassen">
@@ -424,7 +425,9 @@ function fShow(id,step){document.querySelectorAll('.fn-step').forEach(function(s
 function fGoalPick(k){fGoal=k;fSub=null;var d=WZ[k];fEl('fnQ2Title').textContent=d.q2;
   fEl('fnQ2Opts').innerHTML=d.subs.map(function(s,i){return '<button type="button" class="fn-opt" onclick="fSubPick('+i+')"><span class="fn-opt-t"><strong>'+s.l+'</strong><span class="fn-opt-d">'+(s.d||s.f)+'</span></span><span class="fn-cue">Weiter →</span></button>';}).join('');
   fShow('fn-q2',2);}
-function fSubPick(i){fSub=i;fToGate(false);}
+function fSubPick(i){fSub=i;var s=WZ[fGoal].subs[i];fTrackSel('massnahme',s.dl||s.l);fToGate(false);fTrackGate();}
+function fTrackSel(schritt,auswahl){if(window.jmrTrackEvent)window.jmrTrackEvent('foerdercheck_select',{schritt:schritt,auswahl:auswahl,stelle:'erstgespraech_lp'});}
+function fTrackGate(){if(window.jmrTrackOnce)window.jmrTrackOnce('foerdercheck_kontaktschritt',{stelle:'erstgespraech_lp'});if(window.jmrAdsConversion)window.jmrAdsConversion('foerdercheck_kontakt',true);}
 function fToGate(direct){var d=WZ[fGoal],s=d.subs[fSub];
   fEl('fnHZiel').value=d.label;fEl('fnHMass').value=(s.dl||s.l);
   var sel=fEl('fnSel');sel.innerHTML='<span class="fn-sel-l">Ihre Auswahl</span><span class="fn-sel-v"><span class="fn-sel-lvl">'+d.label+'</span><span class="fn-sel-lvl">'+(s.dl||s.l)+'</span></span>';sel.hidden=false;

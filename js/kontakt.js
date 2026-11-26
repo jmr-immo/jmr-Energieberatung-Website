@@ -29,10 +29,12 @@ function populateDetail(disp){
     e.preventDefault();
     btn.disabled=true;btn.style.opacity='.6';
     try{
-      var res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
+      var seiteEl=form.elements['Seite'],seite=(seiteEl&&seiteEl.value)||location.pathname;
+      var fd=new FormData(form);fd.set('_subject','Website-Anfrage: '+seite);
+      var res=await fetch(form.action,{method:'POST',body:fd,headers:{'Accept':'application/json'}});
       if(res.ok){
         if(window.jmrTrackConversion){window.jmrTrackConversion();}
-        if(window.jmrTrackEvent){window.jmrTrackEvent('generate_lead',{stelle:'leistungsseite'});}
+        if(window.jmrTrackEvent){window.jmrTrackEvent('generate_lead',{stelle:'leistungsseite',seite:seite});}
         form.reset();
         status.hidden=false;status.className='kf-status ok';
         status.textContent='Vielen Dank! Ihre Anfrage ist bei uns eingegangen. Wir melden uns innerhalb von 24 Stunden.';
