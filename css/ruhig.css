@@ -51,7 +51,7 @@ p,li{line-height:1.62}
 .svc-link:hover{border-color:var(--green,#1FA85A)}
 .tilt{transform:none!important}
 /* Kontaktfoto als WebP (181 KB JPG -> WebP) */
-.kontakt-photo{background-image:url("/img/beratung.jpg");background-image:image-set(url("/img/beratung-1200.webp") type("image/webp"),url("/img/beratung.jpg") type("image/jpeg"))}
+.kontakt-photo{background-image:url("/img/beratung.jpg?v=2");background-image:image-set(url("/img/beratung-1200.webp?v=2") type("image/webp"),url("/img/beratung.jpg?v=2") type("image/jpeg"))}
 
 /* NWG-Seiten (Nichtwohngebäude) */
 .nwg-chips{list-style:none;padding:0;margin:1.6rem 0 0;display:flex;flex-wrap:wrap;gap:.55rem}
