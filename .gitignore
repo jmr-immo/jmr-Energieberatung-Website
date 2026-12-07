@@ -12,3 +12,9 @@ CLAUDE.md
 
 # Interne Quell-/Rohdaten (Logo-Nutzungsbedingungen etc.), nicht öffentlich
 dena Expertenlogos/
+
+# Offline genommene Seiten (nicht veröffentlichen)
+_offline/
+_website-backup_*
+_nwg-quelle/
+

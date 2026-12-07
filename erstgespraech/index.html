@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png">
 
 <!-- Google Ads + Google Analytics + Cookie-Einwilligung (laedt erst nach Zustimmung) -->
-<script src="../js/jmr-consent.js?v=20261010b" defer></script>
+<script src="../js/jmr-consent.js?v=20261207c" defer></script>
 
 <style>
 @font-face{font-family:'Inter';src:url('../fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
@@ -27,8 +27,8 @@
 html{overflow-x:hidden}
 :root{
   --ink:#0B1C2B;--ink-2:#102A3D;--steel:#1F6FA5;--steel-d:#16527c;--blueprint:#4BA3D6;--cyan:#5BD0E0;
-  --green:#1FA85A;--green-d:#15813f;--paper:#F4F2EC;--paper-2:#ECE9E0;--white:#FFFFFF;
-  --text:#0B1C2B;--muted:#5b6b78;--line:#e2ded2;--disp:'Switzer','Space Grotesk',-apple-system,sans-serif;
+  --green:#1FA85A;--green-d:#15813f;--paper:#E8ECEF;--paper-2:#DFE5EA;--white:#FFFFFF;
+  --text:#0B1C2B;--muted:#5b6b78;--line:#D3DAE0;--disp:'Switzer','Space Grotesk',-apple-system,sans-serif;
   --sans:'Inter',-apple-system,sans-serif;--maxw:1140px;
   --r:18px;--r-lg:26px;--shadow:0 24px 60px -28px rgba(11,28,43,.34);--shadow-lg:0 40px 90px -40px rgba(11,28,43,.5);
 }
@@ -217,6 +217,7 @@ a{color:inherit;text-decoration:none}
 .footer .fbot a{color:inherit;text-decoration:none}
 </style>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<link rel="stylesheet" href="/css/ruhig.css?v=20261207c">
 </head>
 <body>
 
@@ -368,8 +369,8 @@ a{color:inherit;text-decoration:none}
       <h2>Was andere über uns sagen.</h2>
     </div>
     <div class="rgrid">
-      <div class="rev"><div class="st">★★★★★</div><p>„Fachlich erstklassig und trotzdem total verständlich erklärt. Die beiden nehmen sich Zeit und denken wirklich mit. Klare Empfehlung für alle, die ehrliche Beratung suchen."</p><div class="who">— Fabian Mast · Google-Rezension</div></div>
-      <div class="rev"><div class="st">★★★★★</div><p>„Wir hatten viele offene Fragen rund um unser Haus und haben überall nur halbe Antworten bekommen. Hier nicht, hier wurde alles klar und nachvollziehbar erklärt. Sind absolut zufrieden."</p><div class="who">— Florian Crosbie · Google-Rezension</div></div>
+      <div class="rev"><div class="st">★★★★★</div><p>„Fachlich erstklassig und trotzdem total verständlich erklärt. Die beiden nehmen sich Zeit und denken wirklich mit. Klare Empfehlung für alle, die ehrliche Beratung suchen."</p><div class="who">Fabian Mast · Google-Rezension</div></div>
+      <div class="rev"><div class="st">★★★★★</div><p>„Wir hatten viele offene Fragen rund um unser Haus und haben überall nur halbe Antworten bekommen. Hier nicht, hier wurde alles klar und nachvollziehbar erklärt. Sind absolut zufrieden."</p><div class="who">Florian Crosbie · Google-Rezension</div></div>
     </div>
   </div>
 </section>
@@ -378,7 +379,7 @@ a{color:inherit;text-decoration:none}
   <div class="container">
     <div class="ftop">
       <div class="bn"><picture style="display:contents"><source srcset="../img/logo-white-nav.webp" type="image/webp"><img class="flogo" src="../img/logo-white.png" alt="jmr Energieberatung" width="38" height="30" loading="lazy" decoding="async"></picture>jmr Energieberatung<small>Energieberater in Saarbrücken &amp; Saarland · Förderung · Baubegleitung</small></div>
-      <div class="fnav"><a href="/#leistungen">Leistungen</a><a href="/#einsteiger">Warum Energieberatung</a><a href="/#wegweiser">Förder-Check</a><a href="/#team">Über uns</a><a href="../faq.html">FAQ</a><a href="/#kontakt">Erstgespräch</a></div>
+      <div class="fnav"><a href="/#leistungen">Leistungen</a><a href="/nichtwohngebaeude/">Nichtwohngebäude</a><a href="/#einsteiger">Warum Energieberatung</a><a href="/#wegweiser">Förder-Check</a><a href="/#team">Über uns</a><a href="../faq.html">FAQ</a><a href="/#kontakt">Erstgespräch</a></div>
     </div>
     <div class="fbot"><span>© 2026 jmr Energieberatung · Marquart Consulting GmbH · Saarbrücken</span><span><a href="../impressum.html" target="_blank" rel="noopener" style="color:inherit">Impressum</a> · <a href="../datenschutz.html" target="_blank" rel="noopener" style="color:inherit">Datenschutz</a></span></div>
   </div>
@@ -390,12 +391,12 @@ const WZ={
   sanieren:{label:'Bestand sanieren',q2:'Welche Maßnahme steht an?',
     title:'Bestand sanieren: Ihre Förder-Einordnung',sub:'Je nach Maßnahme greifen unterschiedliche Förderungen. Hier eine grobe Einordnung. Den optimalen Weg finden wir gemeinsam im Erstgespräch.',
     foerder:[{big:'bis 80<small>%</small>',lbl:'Zuschuss für die neue Heizung, je nach Einkommen und Boni'},{big:'bis 15<small>%</small>',lbl:'BAFA-Zuschuss auf Dämmung, Fenster und Anlagentechnik'},{big:'bis 50<small>%</small>',lbl:'auf Energieberatung & Baubegleitung'}],
-    steps:['Wir prüfen, ob ein iSFP (Sanierungsfahrplan) sich für Sie lohnt','Förderung bei BAFA/KfW — wir prüfen Ihren Anspruch und unterstützen beim Antrag','Umsetzung mit Baubegleitung, bis die Förderung fließt'],
+    steps:['Wir prüfen, ob ein iSFP (Sanierungsfahrplan) sich für Sie lohnt','Förderung bei BAFA/KfW: Wir prüfen Ihren Anspruch und unterstützen beim Antrag','Umsetzung mit Baubegleitung, bis die Förderung fließt'],
     subs:[{l:'Dach / OGD',f:'Dämmung Dach / oberste Geschossdecke',d:'Steildach, Flachdach oder oberste Geschossdecke.'},{l:'Fassade',f:'Fassadendämmung',d:'Außenwand dämmen, z. B. mit WDVS.'},{l:'Fenster / Türen',f:'Fenster & Außentüren',d:'Wärmedämmende Fenster und Türen.'},{l:'Keller / Kellerdecke',f:'Dämmung Keller / Kellerdecke',d:'Dämmung von Kellerdecke oder erdberührten Bauteilen.'},{l:'Heizung',f:'Heizungstausch (Wärmepumpe, Pelletheizung & Co.)',d:'Neue Wärmepumpe, Pelletheizung & Co.'},{l:'Komplettsanierung',f:'Schrittweise Komplettsanierung zum Effizienzhaus',d:'Schritt für Schritt zum Effizienzhaus.'}]},
   neubau:{label:'Neu bauen',q2:'Was bauen Sie?',
     title:'Neu bauen: Effizienzhaus mit LCA',sub:'Die Ökobilanz (LCA) ist der Nachweis für die KfW-Stufe „Klimafreundlicher Neubau", der eigentliche Förder-Hebel im Neubau.',
     foerder:[{big:'100.000 €',lbl:'KfW-Kredit je Wohneinheit (Klimafreundlicher Neubau)'},{big:'LCA',lbl:'Ökobilanz als Nachweis, Pflicht für die KFN-Förderung'},{big:'bis 50<small>%</small>',lbl:'auf Baubegleitung förderfähig'}],
-    steps:['Ökobilanz / LCA über den 50-Jahre-Lebenszyklus','KFN-Förderung bei der KfW — wir unterstützen beim Antrag','Baubegleitung durch uns'],
+    steps:['Ökobilanz / LCA über den 50-Jahre-Lebenszyklus','KFN-Förderung bei der KfW: Wir unterstützen beim Antrag','Baubegleitung durch uns'],
     subs:[{l:'Einfamilienhaus',f:'Effizienzhaus-Neubau (EFH)',d:'Effizienzhaus-Neubau (EFH).'},{l:'Mehrfamilienhaus',f:'MFH-Neubau, 100.000 € je Wohneinheit',d:'100.000 € je Wohneinheit.'},{l:'Bauträger / Projekt',f:'Bauträger-Projekt, LCA über alle Einheiten',d:'LCA über alle Einheiten.'}]},
   invest:{label:'Kaufen & investieren',q2:'Was planen Sie mit dem Objekt?',
     title:'Kaufen & investieren: Invest-Check',sub:'Energetische Kaufberatung und Sanierungsstrategie.',

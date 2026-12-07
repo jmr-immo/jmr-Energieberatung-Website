@@ -2,7 +2,8 @@
 var GOAL_DETAILS={
   'Bestand sanieren':['Dach / oberste Geschossdecke','Fassade','Fenster & Türen','Keller / Kellerdecke','Heizung','Komplettsanierung'],
   'Kaufen & investieren':['Gewerbe zu Wohnen','Jung kauft Alt','Kaufen & sanieren'],
-  'Neu bauen':['Einfamilienhaus','Mehrfamilienhaus','Bauträger / Projekt']
+  'Neu bauen':['Einfamilienhaus','Mehrfamilienhaus','Bauträger / Projekt'],
+  'Gewerbe / Nichtwohngebäude':['Energieberatung (Sanierungsfahrplan NWG)','Sanierung mit Förderung','Neubau','Noch unklar']
 };
 function populateDetail(disp){
   var det=document.getElementById('vorhaben-detail');if(!det)return;
@@ -34,7 +35,7 @@ function populateDetail(disp){
       var res=await fetch(form.action,{method:'POST',body:fd,headers:{'Accept':'application/json'}});
       if(res.ok){
         if(window.jmrTrackConversion){window.jmrTrackConversion();}
-        if(window.jmrTrackEvent){window.jmrTrackEvent('generate_lead',{stelle:'leistungsseite',seite:seite});}
+        if(window.jmrTrackEvent){window.jmrTrackEvent('generate_lead',{stelle:(form.getAttribute('data-stelle')||'leistungsseite'),seite:seite});}
         form.reset();
         status.hidden=false;status.className='kf-status ok';
         status.textContent='Vielen Dank! Ihre Anfrage ist bei uns eingegangen. Wir melden uns innerhalb von 24 Stunden.';

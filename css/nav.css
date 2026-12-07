@@ -2,14 +2,14 @@
    Identisch zur Nav der Leistungsseiten (in leistung.css). Bei Änderungen beide pflegen. */
 :root{
   --nav-ink:#0B1C2B; --nav-steel:#1F6FA5; --nav-green:#1FA85A; --nav-green-d:#15813f;
-  --nav-paper:#F4F2EC; --nav-white:#FFFFFF; --nav-muted:#5b6b78; --nav-line:#e2ded2;
+  --nav-paper:#E8ECEF; --nav-white:#FFFFFF; --nav-muted:#5b6b78; --nav-line:#D3DAE0;
   --nav-disp:'Switzer','Space Grotesk',-apple-system,sans-serif;
   --nav-sans:'Inter',-apple-system,sans-serif;
   --nav-mono:'Inter',-apple-system,sans-serif;
   --nav-shadow:0 24px 60px -28px rgba(11,28,43,.34);
 }
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.3rem,4vw,3rem);background:rgba(244,242,236,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:.3s}
-.nav.scrolled{border-bottom-color:var(--nav-line);background:rgba(244,242,236,.92)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.3rem,4vw,3rem);background:rgba(232,236,239,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:.3s}
+.nav.scrolled{border-bottom-color:var(--nav-line);background:rgba(232,236,239,.92)}
 .nav .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
 .nav .brand .mk{height:30px;width:auto;display:block}
 .nav .brand .nm{font-family:var(--nav-disp);font-weight:600;font-size:1.02rem;color:var(--nav-ink)}

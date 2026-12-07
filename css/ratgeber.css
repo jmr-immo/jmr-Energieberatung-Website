@@ -41,7 +41,7 @@
 .rg-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--white)}
 .rg-table{width:100%;border-collapse:collapse;font-size:.94rem;min-width:520px}
 .rg-table th,.rg-table td{text-align:left;padding:.75rem .95rem;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
-.rg-table th{font-family:var(--disp);font-weight:600;color:var(--ink);background:#faf9f5}
+.rg-table th{font-family:var(--disp);font-weight:600;color:var(--ink);background:#F3F5F7}
 .rg-table tr:last-child td{border-bottom:0}
 .rg-table td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .rg-table tr.hl td{background:rgba(31,168,90,.07);font-weight:600;color:var(--ink)}
