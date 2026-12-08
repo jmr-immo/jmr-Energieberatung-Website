@@ -1,0 +1,88 @@
+/* Hauptmenü Dezember 2026: Wohngebäude | Gewerbe & NWG | Über uns | Ratgeber, Telefon, Erstgespräch.
+   Quelle: _nav-quelle/menue.py. Gilt auf allen Seiten, nach nav.css bzw. leistung.css geladen. */
+.nav:has(.nlinks.mm){justify-content:flex-start;gap:0}
+.nlinks.mm{flex:1;align-self:stretch;align-items:stretch;margin-left:clamp(1.2rem,3vw,2.6rem);gap:.1rem}
+.nlinks.mm > a:not(.btn){white-space:nowrap;display:flex;align-items:center;border-radius:0;padding:0 .9rem;color:var(--nav-ink,#0B1C2B);font-size:.9rem;font-weight:500}
+.nlinks.mm > a:not(.btn):hover{color:var(--nav-steel,#1F6FA5)}
+.mm-drop{display:flex;align-items:stretch}
+.mm-drop[data-mm=wg],.mm-sec[data-mm=wg]{--mm-c:#1FA85A;--mm-hc:#15813f}
+.mm-drop[data-mm=nwg],.mm-sec[data-mm=nwg]{--mm-c:#1F6FA5;--mm-hc:#16527c}
+.mm-trig{white-space:nowrap;display:flex;align-items:center;gap:.5rem;padding:0 .9rem;font-family:var(--nav-sans,'Inter',sans-serif);font-size:.9rem;font-weight:600;color:var(--nav-ink,#0B1C2B);text-decoration:none;box-shadow:inset 0 0 0 transparent;transition:box-shadow .2s}
+.mm-trig .nav-chev{width:11px;height:11px;transition:transform .2s}
+.mm-drop.open .mm-trig{box-shadow:inset 0 -3px 0 var(--mm-c)}
+.mm-drop.open .mm-trig .nav-chev{transform:rotate(180deg)}
+.mm-sq{display:block;width:8px;height:8px;flex:none;background:var(--mm-c)}
+.mm-mega{position:fixed;left:0;right:0;top:66px;z-index:110;background:#fff;border-top:1px solid var(--nav-line,#D3DAE0);border-bottom:1px solid var(--nav-line,#D3DAE0);box-shadow:0 24px 48px rgba(11,28,43,.08);display:none}
+.mm-drop.open .mm-mega{display:block}
+.mm-head{max-width:1260px;margin:0 auto;padding:1.4rem clamp(1.3rem,4vw,3rem) 0;display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.mm-head-t{display:flex;align-items:center;gap:.6rem;font-family:var(--nav-disp,'Switzer',sans-serif);font-weight:600;font-size:1.25rem;letter-spacing:-.02em;color:var(--nav-ink,#0B1C2B)}
+.mm-head-a{font-size:.86rem;font-weight:600;color:var(--mm-hc);text-decoration:none;white-space:nowrap}
+.mm-head-a:hover{text-decoration:underline}
+.mm-in{max-width:1260px;margin:0 auto;padding:1.3rem clamp(1.3rem,4vw,3rem) 1.9rem;display:grid;grid-template-columns:1fr 1.3fr 1.15fr 1fr;gap:0}
+.mm-col{display:flex;flex-direction:column;padding:0 1.6rem;border-left:1px solid #E3E8EC}
+.mm-col:first-child{padding-left:0;border-left:0}
+.mm-col-h{font-family:var(--nav-sans,'Inter',sans-serif);font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mm-hc);margin-bottom:.55rem}
+.mm-mega .mm-col a{display:block;margin:0;padding:.36rem 0;font-size:.9rem;font-weight:500;color:var(--nav-ink,#0B1C2B);text-decoration:none;white-space:nowrap;transition:color .15s}
+.mm-col a:hover,.mm-col a.active{color:var(--mm-hc)}
+.mm-col a.active{font-weight:700}
+@media(max-width:1180px){.mm-col{padding:0 1rem}.mm-mega .mm-col a{font-size:.84rem}}
+.mm-right{display:flex;align-items:center;gap:1.3rem;margin-left:auto}
+.mm-tel{font-size:.86rem;font-weight:500;color:var(--nav-muted,#5b6b78);text-decoration:none;white-space:nowrap}
+.mm-tel:hover{color:var(--nav-ink,#0B1C2B)}
+.nav .mm-right .btn{margin-left:0;white-space:nowrap}
+@media(max-width:1180px){.mm-tel{display:none}}
+
+@media(max-width:860px){.mm-right{display:none}.nav:has(.nlinks.mm){justify-content:space-between}}
+
+/* Handy-Menü */
+.mm-sec{border-bottom:1px solid var(--nav-line,#D3DAE0)}
+.mm-mtog{display:flex;align-items:center;gap:.7rem;width:100%;min-height:56px;background:none;border:0;cursor:pointer;padding:.6rem 0;text-align:left;font-family:var(--nav-disp,'Switzer',sans-serif);font-weight:600;font-size:1.12rem;color:var(--nav-ink,#0B1C2B)}
+.mm-mtog .t{flex:1}
+.mm-plus{font-size:1.6rem;font-weight:300;line-height:1;transition:transform .2s}
+.mm-sec.open .mm-plus{transform:rotate(45deg)}
+.mm-mpanel{display:none;padding:0 0 1rem 1.1rem}
+.mm-sec.open .mm-mpanel{display:block}
+.mm-mpanel .mm-col-h{display:block;border:0;padding:0;margin:1rem 0 .1rem}
+.mm-mpanel a{display:flex;align-items:center;min-height:44px;color:var(--nav-ink,#0B1C2B);font-size:1rem;font-weight:500;text-decoration:none}
+.mm-mpanel a.mm-over{font-weight:600;color:var(--mm-hc)}
+.mm-mpanel a.active{color:var(--mm-hc);font-weight:700}
+.mm-mtel{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:.8rem;border:1.5px solid var(--nav-ink,#0B1C2B);color:var(--nav-ink,#0B1C2B);font-weight:600;text-decoration:none}
+
+/* Footer (Entwurf A, 08.12.2026), Quelle: _nav-quelle/menue.py */
+.ftr{position:relative;overflow:hidden;background:#07131f;color:#8ea2b2;font-size:.9rem;font-family:'Inter',-apple-system,sans-serif;line-height:1.5}
+.ftr::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(75,163,214,.45),rgba(31,168,90,.45),transparent)}
+.ft-in{position:relative;max-width:1200px;margin:0 auto;padding:clamp(48px,6vw,76px) clamp(1.3rem,4vw,3rem) 0}
+.ft-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr .8fr .8fr;gap:2.5rem 2.2rem;padding-bottom:clamp(36px,5vw,56px)}
+.ftr a{text-decoration:none}
+.ft-brand{display:inline-flex;align-items:center;gap:.65rem;color:#fff;font-family:'Switzer','Space Grotesk',-apple-system,sans-serif;font-weight:600;font-size:1.05rem;line-height:1.1;letter-spacing:-.01em}
+.ft-brand img{height:30px;width:auto;display:block}
+.ft-brand small{display:block;font-family:'Inter',-apple-system,sans-serif;font-weight:500;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#6f8597;margin-top:.24rem}
+.ft-desc{margin:1.1rem 0 0;max-width:320px;line-height:1.6;color:#8ea2b2}
+.ft-contact{list-style:none;padding:0;display:grid;gap:.55rem;margin:1.3rem 0 0}
+.ft-contact li{display:flex;align-items:center;gap:.6rem;color:#b9cad6}
+.ft-contact svg{width:16px;height:16px;color:#4BA3D6;flex:0 0 16px}
+.ft-contact a{color:#d4e6f3}
+.ftr h4{font-family:'Inter',-apple-system,sans-serif;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#6f8597;margin:0 0 1.1rem}
+.ft-col>a:not(.ft-brand){display:block;padding:.28rem 0;color:#b9cad6;transition:color .2s}
+.ftr a:hover{color:#fff}
+.ft-col>a.ft-more{color:#4BA3D6;margin-top:.35rem}
+.ft-bot{display:flex;justify-content:space-between;gap:.6rem 1.6rem;flex-wrap:wrap;padding:20px 0 26px;border-top:1px solid rgba(255,255,255,.07);font-size:.78rem;color:#62788a}
+.ft-bot nav{display:flex;gap:1.4rem;flex-wrap:wrap}.ft-bot a{color:#8ea2b2}
+
+/* Startseite (nav.css) an die Leistungsseiten angleichen: Menüpunkte wie auf /ratgeber/ */
+.nav .nlinks.mm a.mm-trig{padding:0 .9rem;font-weight:600;color:var(--nav-ink,#0B1C2B);background:none;border-radius:0}
+.nav .nlinks.mm a.mm-trig:hover,.nav .mm-drop.open a.mm-trig{color:var(--mm-hc)}
+
+/* Logo: <source> in <picture style="display:contents"> darf keinen Abstand erzeugen (sonst 11px Versatz auf Unterseiten) */
+.brand source{display:none}
+/* Kontaktformular: Felder je Gebäude */
+.kf-wg[hidden],.kf-nwg[hidden]{display:none!important}
+.kf-schalter{display:grid!important;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--line,#D3DAE0);padding:3px;background:#fff}
+.kf-sw{position:relative;margin:0!important;cursor:pointer}
+.kf-sw input{position:absolute;opacity:0;pointer-events:none}
+.kf-sw span{display:block;text-align:center;padding:.62rem .5rem;font:600 .86rem/1.2 var(--sans,'Inter',sans-serif);letter-spacing:0;text-transform:none;color:#5b6b78;transition:background .15s,color .15s}
+.kf-sw input:checked+span{background:#0B1C2B;color:#fff}
+.kf-sw input:focus-visible+span{outline:2px solid #1FA85A;outline-offset:2px}
+
+@media(max-width:1000px){.ft-grid{grid-template-columns:1fr 1fr}.ft-main{grid-column:1/-1}}
+@media(max-width:560px){.ft-grid{gap:2rem 1.2rem}}

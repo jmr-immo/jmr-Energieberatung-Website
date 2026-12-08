@@ -18,3 +18,11 @@ _offline/
 _website-backup_*
 _nwg-quelle/
 
+
+# Lokale Quellen und Werkzeuge (nicht veröffentlichen)
+_seiten-quelle/
+_nav-quelle/
+_ratgeber-quelle/
+_VORSCHLAG-*.md
+*.mjs
+node_modules/

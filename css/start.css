@@ -346,7 +346,7 @@ section{padding:var(--pad) 0;position:relative;overflow-x:clip}
 .cgrid .kontakt-formcol{grid-column:2;grid-row:1/3}
 .cgrid .kontakt-photo{grid-column:1;grid-row:2;height:100%;min-height:220px}
 .kontakt-left{display:flex;flex-direction:column}
-.kontakt-photo{border-radius:var(--r-lg);background:#0e2433 url("/img/beratung.jpg?v=2") center/cover;box-shadow:var(--shadow-lg)}
+.kontakt-photo{border-radius:var(--r-lg);background:#0e2433 url("/img/beratung.jpg?v=4") center/cover;box-shadow:var(--shadow-lg)}
 /* Handy: einspaltig, Reihenfolge Angaben → Formular → Bild; Bild bekommt feste, ausgewogene Höhe */
 @media(max-width:880px){.cgrid{grid-template-columns:1fr;grid-template-rows:none}.cgrid .kontakt-left,.cgrid .kontakt-formcol,.cgrid .kontakt-photo{grid-column:1;grid-row:auto;height:auto}.kontakt-photo{min-height:240px}}
 .clist{list-style:none;display:flex;flex-wrap:wrap;gap:.85rem 1.6rem;margin-top:1.6rem}
@@ -666,3 +666,44 @@ section{padding:var(--pad) 0;position:relative;overflow-x:clip}
 .hx[data-auswahl="aus"] .hx-bar{display:none}
 .hx .swap{animation:hx-swapIn .45s var(--ease)}
 @keyframes hx-swapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Leistungen: zwei Bereiche (08.12.2026) */
+.bereich-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.bereich{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .2s}
+.bereich[data-b=wg]{--b-c:#1FA85A;--b-hc:#15813f}
+.bereich[data-b=nwg]{--b-c:#1F6FA5;--b-hc:#16527c}
+.bereich:hover{border-color:var(--b-c)}
+.bereich-img{aspect-ratio:16/10;overflow:hidden;background:#dde7ef}
+.bereich-img img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;transition:transform .5s}
+.bereich:hover .bereich-img img{transform:scale(1.03)}
+.bereich-txt{display:flex;flex-direction:column;flex:1;padding:1.6rem 1.8rem 1.7rem}
+.bereich-tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--b-hc)}
+.bereich-tag .sq{width:8px;height:8px;background:var(--b-c)}
+.bereich h3{font-size:1.45rem;margin:.6rem 0 .5rem}
+.bereich-txt>p{color:var(--muted);font-size:.98rem;margin:0 0 1rem}
+.bereich ul{list-style:none;padding:0;margin:0 0 1.2rem;border-top:1px solid var(--line)}
+.bereich li{padding:.6rem 0 .6rem 1.2rem;border-bottom:1px solid var(--line);font-size:.94rem;position:relative}
+.bereich li::before{content:'';position:absolute;left:0;top:1.05rem;width:6px;height:6px;background:var(--b-c)}
+.bereich-more{margin-top:auto;font-weight:600;color:var(--b-hc);font-size:.95rem}
+.bereich-plus{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.92rem}
+.bereich-plus .bp-h{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.bereich-plus a{color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
+.bereich-plus a:hover{color:var(--steel);border-color:var(--steel)}
+@media(max-width:900px){.bereich-grid{grid-template-columns:1fr}.bereich-txt{padding:1.3rem 1.3rem 1.4rem}}
+/* 08.12.2026: Sign-Sektion wieder mit Slogan, Akzent hell auf Dunkel */
+.sign .big .grad{color:#5fd08e!important}
+.sign .sub{color:#9fdcb9}
+/* Förder-Check: erste Frage mit zwei breiten Kästen */
+#wz-q0 .wz-opts{grid-template-columns:1fr 1fr}
+@media(max-width:760px){#wz-q0 .wz-opts{grid-template-columns:1fr}}
+
+/* Förder-Check: Gebäudeart bei Nichtwohngebäuden (kompakte Kacheln) */
+.wz-art{gap:.6rem}
+.wz-art .wz-opt{min-height:0;padding:1rem 1.2rem;gap:.15rem;justify-content:center}
+.wz-art .wz-opt strong{font-size:1rem}
+@media(max-width:760px){.wz-art{grid-template-columns:1fr 1fr}.wz-art .wz-opt{padding:.85rem .9rem}}
+#wz-q2 .wz-opts>.wz-opt:nth-child(7):last-child{grid-column:1/-1;min-height:0}
+
+/* EEE-Logo mit Telefon und Mail mobil mittig (08.12.2026) */
+.hero-contact{justify-content:center;gap:1.4rem}
+.hero-contact-info{flex:0 1 auto}

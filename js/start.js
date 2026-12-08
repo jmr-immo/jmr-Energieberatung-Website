@@ -1,6 +1,6 @@
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pb=document.getElementById('pb'),nav=document.getElementById('nav');
-function sc(){const h=document.documentElement.scrollHeight-innerHeight;pb.style.width=(scrollY/h*100)+'%';nav.classList.toggle('scrolled',scrollY>20)}
+function sc(){const h=document.documentElement.scrollHeight-innerHeight;if(pb)pb.style.width=(scrollY/h*100)+'%';nav.classList.toggle('scrolled',scrollY>20)}
 addEventListener('scroll',sc,{passive:true});sc();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.12});
 document.querySelectorAll('.fade').forEach(el=>io.observe(el));
@@ -72,7 +72,7 @@ if(!RM&&matchMedia('(pointer:fine)').matches){
 /* --- COUNT-UP --- */
 function countUp(el){const full=el.dataset.full,m=full.match(/(\d[\d.]*)/);if(!m||RM){el.innerHTML=full;return}
   const raw=m[1].replace(/\./g,''),target=+raw,pre=full.slice(0,m.index),post=full.slice(m.index+m[1].length),t0=performance.now(),dur=950;
-  const fmt=n=>n>=1000?n.toLocaleString('de-DE'):n;
+  const sep=m[1].includes('.'),fmt=n=>sep&&n>=1000?n.toLocaleString('de-DE'):n;
   (function tick(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.innerHTML=pre+fmt(Math.round(e*target))+post;if(p<1)requestAnimationFrame(tick)})(t0);
 }
 
@@ -82,9 +82,9 @@ bindGlass();
 
 /* --- Info-Popups (Begriffe einfach erklärt) --- */
 const INFO={
-  isfp:{tag:'Begriff erklärt',title:'Was ist ein iSFP?',img:'img/isfp-popup.jpg?v=2',body:'<p>Der <b>individuelle Sanierungsfahrplan (iSFP)</b> ist ein vom Staat gefördertes Beratungsdokument. Ein Energieberater schaut sich Ihr Haus an und erstellt einen Plan: <b>welche Maßnahme wann sinnvoll ist</b> und wie sie aufeinander aufbauen.</p><p>Der iSFP ist <b>keine Pflicht</b>. Der iSFP-Bonus lohnt sich vor allem bei <b>größeren Sanierungen</b>: Ab <b>30.000 € förderfähiger Investition</b> steigt der Zuschuss auf Einzelmaßnahmen von 15 % auf 20 %. Voraussichtlich ab dem <b>1. Quartal 2027</b> gibt es für unsanierte Altbauten zusätzliche 5 % auf Dämmmaßnahmen, ebenfalls nur mit gefördertem iSFP.</p>'},
-  lca:{tag:'Begriff erklärt',title:'Was ist eine LCA?',img:'img/lca-popup.jpg?v=2',body:'<p>Die <b>Ökobilanz (LCA, Life Cycle Assessment)</b> berechnet, wie viele Treibhausgase ein Gebäude über seinen <b>gesamten Lebenszyklus</b> verursacht: von der Herstellung der Baustoffe über den Betrieb bis zum Rückbau.</p><p>Beim Neubau ist die LCA der <b>Nachweis</b> für die KfW-Stufe „Klimafreundlicher Neubau" (KFN) und damit die Voraussetzung für den <b>zinsverbilligten KfW-Kredit von bis zu 100.000 € pro Wohneinheit</b>.</p><p>Wir erstellen die LCA und sorgen dafür, dass die geforderten Grenzwerte eingehalten werden.</p>'},
-  baubegleitung:{tag:'Begriff erklärt',title:'Was ist Baubegleitung?',img:'img/baubegleitung-popup.jpg?v=2',body:'<p>Bei der <b>Baubegleitung</b> ist ein Energieberater während der Sanierung oder beim Neubau an Ihrer Seite: Er prüft, ob alles <b>fachlich richtig und nach Plan</b> umgesetzt wird, und kümmert sich um die <b>Nachweise, die die Förderung verlangt</b>.</p><p>Für viele Förderungen ist diese Begleitung sogar <b>Pflicht</b> und sie ist selbst <b>bis zu 50 % förderfähig</b>. Sie sorgt dafür, dass am Ende kein Geld verloren geht, weil ein Detail nicht stimmt.</p><p>Bei uns haben Sie dafür einen festen Ansprechpartner, der den Überblick behält und die Fördernachweise im Blick hat.</p>'}
+  isfp:{tag:'Begriff erklärt',title:'Was ist ein iSFP?',img:'img/isfp-popup.jpg?v=3',body:'<p>Der <b>individuelle Sanierungsfahrplan (iSFP)</b> ist ein vom Staat gefördertes Beratungsdokument. Ein Energieberater schaut sich Ihr Haus an und erstellt einen Plan: <b>welche Maßnahme wann sinnvoll ist</b> und wie sie aufeinander aufbauen.</p><p>Der iSFP ist <b>keine Pflicht</b>. Der iSFP-Bonus lohnt sich vor allem bei <b>größeren Sanierungen</b>: Ab <b>30.000 € förderfähiger Investition</b> steigt der Zuschuss auf Einzelmaßnahmen von 15 % auf 20 %. Voraussichtlich ab dem <b>1. Quartal 2027</b> gibt es für unsanierte Altbauten zusätzliche 5 % auf Dämmmaßnahmen, ebenfalls nur mit gefördertem iSFP.</p>'},
+  lca:{tag:'Begriff erklärt',title:'Was ist eine LCA?',img:'img/lca-popup.jpg?v=3',body:'<p>Die <b>Ökobilanz (LCA, Life Cycle Assessment)</b> berechnet, wie viele Treibhausgase ein Gebäude über seinen <b>gesamten Lebenszyklus</b> verursacht: von der Herstellung der Baustoffe über den Betrieb bis zum Rückbau.</p><p>Beim Neubau ist die LCA der <b>Nachweis</b> für die KfW-Stufe „Klimafreundlicher Neubau" (KFN) und damit die Voraussetzung für den <b>zinsverbilligten KfW-Kredit von bis zu 100.000 € pro Wohneinheit</b>.</p><p>Wir erstellen die LCA und sorgen dafür, dass die geforderten Grenzwerte eingehalten werden.</p>'},
+  baubegleitung:{tag:'Begriff erklärt',title:'Was ist Baubegleitung?',img:'img/baubegleitung-popup.jpg?v=3',body:'<p>Bei der <b>Baubegleitung</b> ist ein Energieberater während der Sanierung oder beim Neubau an Ihrer Seite: Er prüft, ob alles <b>fachlich richtig und nach Plan</b> umgesetzt wird, und kümmert sich um die <b>Nachweise, die die Förderung verlangt</b>.</p><p>Für viele Förderungen ist diese Begleitung sogar <b>Pflicht</b> und sie ist selbst <b>bis zu 50 % förderfähig</b>. Sie sorgt dafür, dass am Ende kein Geld verloren geht, weil ein Detail nicht stimmt.</p><p>Bei uns haben Sie dafür einen festen Ansprechpartner, der den Überblick behält und die Fördernachweise im Blick hat.</p>'}
 };
 function openInfo(key){
   const d=INFO[key];if(!d)return;
@@ -130,12 +130,12 @@ function ablaufFromHouse(k){
 const WZ={
   sanieren:{label:'Bestand sanieren',ic:'A',code:'/// A · BESTAND',q2:'Welche Maßnahme steht an?',
     title:'Bestand sanieren: Ihre Förder-Einordnung',sub:'Je nach Maßnahme greifen unterschiedliche Förderungen. Hier eine grobe Einordnung. Den optimalen Weg finden wir gemeinsam im Erstgespräch.',
-    foerder:[{big:'bis 80<small>%</small>',lbl:'Zuschuss für die neue Heizung, je nach Einkommen und Boni'},{big:'bis 15<small>%</small>',lbl:'BAFA-Zuschuss auf Dämmung, Fenster und Anlagentechnik'},{big:'bis 50<small>%</small>',lbl:'auf Energieberatung & Baubegleitung'}],
+    foerder:[{big:'bis 80<small>%</small>',lbl:'Zuschuss für die neue Heizung, je nach Einkommen und Boni'},{big:'bis 20<small>%</small>',lbl:'BAFA-Zuschuss auf Dämmung, Fenster und Anlagentechnik (mit iSFP)'},{big:'bis 50<small>%</small>',lbl:'auf Energieberatung & Baubegleitung'}],
     steps:['Wir prüfen, ob ein iSFP (Sanierungsfahrplan) sich für Sie lohnt','Förderung bei BAFA/KfW: Wir prüfen Ihren Anspruch und unterstützen beim Antrag','Umsetzung mit Baubegleitung, bis die Förderung fließt'],
     subs:[{l:'Dach / OGD',m:'daemmung',f:'Dämmung Dach / oberste Geschossdecke',d:'Steildach, Flachdach oder oberste Geschossdecke.'},{l:'Fassade',m:'daemmung',f:'Fassadendämmung',d:'Außenwand dämmen, z. B. mit WDVS.'},{l:'Fenster / Türen',m:'fenster',f:'Fenster & Außentüren',d:'Wärmedämmende Fenster und Türen.'},{l:'Keller / Kellerdecke',m:'daemmung',f:'Dämmung Keller / Kellerdecke',d:'Dämmung von Kellerdecke oder erdberührten Bauteilen.'},{l:'Heizung',m:'heizung',f:'Heizungstausch (Wärmepumpe, Pelletheizung & Co.)',d:'Neue Wärmepumpe, Pelletheizung & Co.'},{l:'Komplettsanierung',m:'komplett',f:'Schrittweise Komplettsanierung zum Effizienzhaus'}]},
   neubau:{label:'Neu bauen',ic:'B',code:'/// B · NEUBAU',q2:'Was bauen Sie?',
     title:'Neu bauen: Effizienzhaus mit LCA',sub:'Die Ökobilanz (LCA) ist der Nachweis für die KfW-Stufe „Klimafreundlicher Neubau", der eigentliche Förder-Hebel im Neubau.',
-    foerder:[{big:'100.000 €',lbl:'KfW-Kredit je Wohneinheit (Klimafreundlicher Neubau)'},{big:'LCA',lbl:'Ökobilanz als Nachweis, Pflicht für die KFN-Förderung'},{big:'bis 50<small>%</small>',lbl:'auf Baubegleitung förderfähig'}],
+    foerder:[{big:'100.000 €',lbl:'KfW-Kredit je Wohneinheit (Klimafreundlicher Neubau)'},{big:'LCA',lbl:'Ökobilanz als Nachweis, Pflicht für die KFN-Förderung'},{big:'Im Kredit',lbl:'Fachplanung, Baubegleitung und Ökobilanz zählen zu den förderfähigen Kosten'}],
     steps:['Ökobilanz / LCA über den 50-Jahre-Lebenszyklus','KFN-Förderung bei der KfW: Wir unterstützen beim Antrag','Baubegleitung durch uns'],
     subs:[{l:'Einfamilienhaus',f:'Effizienzhaus-Neubau (EFH)'},{l:'Mehrfamilienhaus',f:'MFH-Neubau, 100.000 € je Wohneinheit'},{l:'Bauträger / Projekt',f:'Bauträger-Projekt, LCA über alle Einheiten'}]},
   invest:{label:'Kaufen & investieren',ic:'C',code:'/// C · INVEST',q2:'Was planen Sie mit dem Objekt?',
@@ -145,40 +145,91 @@ const WZ={
     subs:[
       {l:'Gewerbe zu Wohnen',dl:'Gewerbe zu Wohnen (KfW 266)',m:'kfw266',f:'gefördert über KfW 266 & 261',
         title:'Gewerbe zu Wohnen: KfW 266 & 261',
-        sub:'Der Bund fördert die Umnutzung von Gewerbeflächen in Wohnraum, seit Juli 2026. Die Sanierung auf das Niveau Effizienzhaus 85 EE fördern Sie wahlweise über den KfW-Kredit 261 oder über die BEG Einzelmaßnahmen. Wir erstellen das Energiekonzept und weisen den Standard nach.',
-        foerder:[{big:'bis 30.000 €',lbl:'KfW 266: Zuschuss je neuer Wohneinheit (30 % der Kosten)'},{big:'bis 150.000 €',lbl:'KfW 261: zinsgünstiger Kredit je Wohneinheit mit Tilgungszuschuss'},{big:'bis 50<small>%</small>',lbl:'auf Energieberatung & Baubegleitung'}]},
+        sub:'Der Bund fördert die Umnutzung von Gewerbeflächen in Wohnraum. Anträge sind nach heutigem Stand bis 31.12.2026 möglich. Die Sanierung auf das Niveau Effizienzhaus 85 EE fördern Sie wahlweise über den KfW-Kredit 261 oder über die BEG Einzelmaßnahmen. Wir erstellen das Energiekonzept und weisen den Standard nach.',
+        foerder:[{big:'bis 30.000 €',lbl:'KfW 266: Zuschuss je neuer Wohneinheit (30 % der Kosten)'},{big:'bis 150.000 €',lbl:'KfW 261: zinsgünstiger Kredit je Wohneinheit mit Tilgungszuschuss'},{big:'bis 50<small>%</small>',lbl:'auf die Baubegleitung, wenn die Sanierung über die BEG läuft'}]},
       {l:'Jung kauft Alt',dl:'Jung kauft Alt (KfW 308)',f:'Familie kauft & saniert einen Altbau (KfW 308)',
         title:'Jung kauft Alt: Förderkredit für Familien',
         sub:'Zinsverbilligter KfW-Kredit (308) für Familien mit Kind, die einen sanierungsbedürftigen Altbau zur Selbstnutzung kaufen. Die anschließende Sanierung fördern Sie entweder als Effizienzhaus 85 EE über den KfW-Kredit 261 oder über die Einzelmaßnahmen-Variante (Heizung, Fenster, Fassade, Dach). Den energetischen Nachweis und die Förderabwicklung übernehmen wir.',
-        foerder:[{big:'bis 180.000 €',lbl:'zinsgünstiger KfW-Kredit, je nach Kinderzahl'},{big:'EH 85 EE',lbl:'Zielniveau, das wir nachweisen (oder Einzelmaßnahmen-Variante)'},{big:'Familie + Kind',lbl:'für Selbstnutzer mit Kind; plus neuer Familienzuschlag bei der Sanierungsförderung'}]},
+        foerder:[{big:'bis 180.000 €',lbl:'zinsgünstiger KfW-Kredit, je nach Kinderzahl'},{big:'EH 85 EE',lbl:'Zielniveau, das wir nachweisen (oder Einzelmaßnahmen-Variante)'},{big:'Familie + Kind',lbl:'für Selbstnutzer mit Kind; plus Familienzuschlag bei der Heizungsförderung'}]},
       {l:'Kaufen & sanieren',f:'Kauf-Check + Sanierungsstrategie',
         title:'Kaufen & sanieren: Kauf-Check + Strategie',
         sub:'Vor dem Kauf prüfen wir das Objekt energetisch und wirtschaftlich und entwickeln eine Sanierungsstrategie. So wissen Sie vorher, welche Förderung sich nach dem Kauf realistisch erschließen lässt.',
-        foerder:[{big:'bis 15<small>%</small>',lbl:'BAFA-Zuschuss auf Einzelmaßnahmen an Dach, Fassade, Fenstern'},{big:'bis 150.000 €',lbl:'KfW 261: zinsgünstiger Kredit je Wohneinheit mit Tilgungszuschuss'},{big:'bis 50<small>%</small>',lbl:'auf Energieberatung & Baubegleitung'}]}
+        foerder:[{big:'bis 20<small>%</small>',lbl:'BAFA-Zuschuss auf Einzelmaßnahmen an Dach, Fassade, Fenstern (mit iSFP)'},{big:'bis 150.000 €',lbl:'KfW 261: zinsgünstiger Kredit je Wohneinheit mit Tilgungszuschuss'},{big:'bis 50<small>%</small>',lbl:'auf Energieberatung & Baubegleitung'}]}
+    ]},
+  nwg:{label:'Gewerbe / Nichtwohngebäude',ic:'N',code:'/// N · NICHTWOHNGEBÄUDE',q2:'Welche Maßnahme steht an?',
+    title:'Bestand sanieren: Nichtwohngebäude',sub:'Für Büro, Praxis, Handel, Halle oder kommunale Gebäude gelten eigene Regeln und eigene Programme.',
+    foerder:[{big:'50<small>%</small>',lbl:'Zuschuss auf Fachplanung und Baubegleitung'}],
+    subs:[
+      {l:'Dach / OGD',fv:'Einzelmaßnahmen',m:'nwgEm',f:'Dämmung Dach / oberste Geschossdecke',d:'Steildach, Flachdach oder oberste Geschossdecke.',title:'Dach dämmen am Nichtwohngebäude',
+        sub:'Die Dämmung von Dach oder oberster Geschossdecke fördert das BAFA als Einzelmaßnahme. Wir prüfen die technischen Anforderungen und begleiten bis zum Nachweis.'},
+      {l:'Fassade',fv:'Einzelmaßnahmen',m:'nwgEm',f:'Fassadendämmung',d:'Außenwand dämmen, z. B. mit WDVS.',title:'Fassade dämmen am Nichtwohngebäude',
+        sub:'Die Dämmung der Außenwand fördert das BAFA als Einzelmaßnahme. Wir prüfen die technischen Anforderungen und begleiten bis zum Nachweis.'},
+      {l:'Fenster / Türen',fv:'Einzelmaßnahmen',m:'nwgEm',f:'Fenster, Außentüren und sommerlicher Wärmeschutz',d:'Fenster, Außentüren und sommerlicher Wärmeschutz.',title:'Fenster und Türen am Nichtwohngebäude',
+        sub:'Neue Fenster, Außentüren und der sommerliche Wärmeschutz werden als Einzelmaßnahme vom BAFA gefördert. Wir prüfen die technischen Anforderungen und begleiten bis zum Nachweis.'},
+      {l:'Keller / Bodenplatte',fv:'Einzelmaßnahmen',m:'nwgEm',f:'Dämmung Kellerdecke / Bodenplatte',d:'Kellerdecke, Bodenplatte oder erdberührte Bauteile.',title:'Keller und Boden dämmen',
+        sub:'Die Dämmung von Kellerdecke, Bodenplatte oder erdberührten Bauteilen fördert das BAFA als Einzelmaßnahme. Wir prüfen die technischen Anforderungen und begleiten bis zum Nachweis.'},
+      {l:'Heizung',fv:'Einzelmaßnahmen',m:'nwgHzg',f:'Heizung mit erneuerbaren Energien oder Heizungsoptimierung',d:'Neue Heizung oder Optimierung der bestehenden.',title:'Heizung im Nichtwohngebäude',
+        sub:'Eine neue Heizung auf Basis erneuerbarer Energien fördert die KfW mit einem Zuschuss, für Kommunen über ein eigenes Programm. Die Optimierung einer bestehenden Heizung fördert das BAFA. Wir prüfen, welcher Weg zu Ihrer Anlage passt.'},
+      {l:'Lüftung & Kühlung',fv:'Einzelmaßnahmen',m:'nwgEm',f:'Lüftung mit Wärmerückgewinnung, Raumkühlung, Gebäudeautomation',d:'Mit Wärmerückgewinnung, dazu Gebäudeautomation.',title:'Lüftung, Kühlung und Gebäudeautomation',
+        sub:'Lüftungsanlagen mit Wärme- oder Kälterückgewinnung, Raumkühlung und Gebäudeautomation ab Klasse B gehören im Nichtwohngebäude zu den geförderten Einzelmaßnahmen.'},
+      {l:'Komplett sanieren',fv:'Komplettsanierung',m:'nwgEg',f:'Effizienzgebäude über die KfW',d:'Effizienzgebäude mit KfW-Kredit oder Zuschuss für Kommunen.',title:'Komplettsanierung zum Effizienzgebäude',
+        sub:'Wird das ganze Gebäude saniert, läuft die Förderung über einen KfW-Kredit mit Tilgungszuschuss, für Kommunen als Zuschuss. Wir legen die passende Stufe fest und weisen sie nach.'}
+    ]},
+  nwgb:{label:'Gewerbe / Nichtwohngebäude',ic:'N',code:'/// N · ENERGIEBERATUNG',q2:'Wie groß ist das Gebäude ungefähr?',
+    title:'Energieberatung für Nichtwohngebäude',
+    sub:'Wir nehmen das Gebäude auf, rechnen es nach DIN V 18599 und zeigen in einem Sanierungskonzept, welche Maßnahmen in welcher Reihenfolge sinnvoll sind. Das BAFA bezuschusst die Beratung (EBN), Anträge nach heutigem Stand bis 31.12.2026. Mieter und Pächter können die Förderung nicht beantragen.',
+    foerder:[],
+    subs:[
+      {l:'Unter 200 m²',fv:'Energieberatung (Sanierungsfahrplan NWG)',ngf:'unter 200 m²',f:'Energieberatung NWG, unter 200 m² Nettogrundfläche',d:'Kleines Büro, Praxis, Laden.',
+        foerder:[{big:'50<small>%</small>',lbl:'BAFA-Zuschuss auf das Beratungshonorar'},{big:'bis 850 €',lbl:'Zuschuss bei weniger als 200 m² Nettogrundfläche'},{big:'DIN V 18599',lbl:'Berechnung für Hülle, Heizung, Lüftung, Kühlung und Beleuchtung'}]},
+      {l:'200 bis 500 m²',fv:'Energieberatung (Sanierungsfahrplan NWG)',ngf:'200 bis 500 m²',f:'Energieberatung NWG, 200 bis 500 m² Nettogrundfläche',d:'Mittleres Gebäude, z. B. Ärztehaus, Kita, Vereinsheim.',
+        foerder:[{big:'50<small>%</small>',lbl:'BAFA-Zuschuss auf das Beratungshonorar'},{big:'bis 2.500 €',lbl:'Zuschuss bei 200 bis 500 m² Nettogrundfläche'},{big:'DIN V 18599',lbl:'Berechnung für Hülle, Heizung, Lüftung, Kühlung und Beleuchtung'}]},
+      {l:'Über 500 m²',fv:'Energieberatung (Sanierungsfahrplan NWG)',f:'Energieberatung NWG, über 500 m² Nettogrundfläche',d:'Größeres Gebäude, z. B. Schule, Halle, Verwaltung.',
+        foerder:[{big:'50<small>%</small>',lbl:'BAFA-Zuschuss auf das Beratungshonorar'},{big:'bis 4.000 €',lbl:'Zuschuss bei mehr als 500 m² Nettogrundfläche'},{big:'DIN V 18599',lbl:'Berechnung für Hülle, Heizung, Lüftung, Kühlung und Beleuchtung'}]}
+    ]},
+  nwgn:{label:'Gewerbe / Nichtwohngebäude',ic:'N',code:'/// N · NEUBAU',q2:'Wer baut?',
+    title:'Neubau mit Ökobilanz',
+    sub:'Für den klimafreundlichen Neubau eines Nichtwohngebäudes ist die Ökobilanz (LCA) der Nachweis für die KfW-Förderung. Wir erstellen sie und begleiten den Bau.',
+    foerder:[],
+    subs:[
+      {l:'Unternehmen oder privat',fv:'Neubau',f:'Klimafreundlicher Neubau NWG, KfW-Kredit',d:'Firma, Selbstständige, Privatperson, Verein.',
+        title:'Neubau: KfW-Kredit für Nichtwohngebäude',
+        sub:'Den klimafreundlichen Neubau eines Nichtwohngebäudes fördert die KfW mit einem zinsgünstigen Kredit. Nachweis ist die Ökobilanz (LCA), die wir erstellen. Wir begleiten den Bau bis zur Bestätigung.',
+        foerder:[{big:'bis 1.500 €',lbl:'KfW-Kredit je m² Nettogrundfläche, höchstens 7,5 Mio. € je Vorhaben'},{big:'bis 2.000 €',lbl:'je m² mit QNG-Siegel, höchstens 10 Mio. € je Vorhaben'},{big:'LCA',lbl:'Ökobilanz als Nachweis für die Förderung'}]},
+      {l:'Kommune',fv:'Neubau',f:'Klimafreundlicher Neubau NWG, Zuschuss für Kommunen',d:'Gemeinde, Stadt, Landkreis, Zweckverband.',
+        title:'Neubau: Zuschuss für Kommunen',
+        sub:'Kommunen erhalten für den klimafreundlichen Neubau eines Nichtwohngebäudes einen Zuschuss der KfW. Nachweis ist die Ökobilanz (LCA), die wir erstellen. Wir begleiten den Bau bis zur Bestätigung.',
+        foerder:[{big:'10<small>%</small>',lbl:'KfW-Zuschuss, bis 750.000 €, mit QNG-Siegel bis 1 Mio. €'},{big:'bis 1.500 €',lbl:'förderfähig je m² Nettogrundfläche, mit QNG-Siegel bis 2.000 €'},{big:'LCA',lbl:'Ökobilanz als Nachweis für die Förderung'}]}
     ]}
 };
 /* Schätz-Rechner: grobe Spannen aus Wiki (KfW 458 / BAFA BEG EM / KfW 261) */
 const MEASURES={
-  heizung:{satzMin:30,satzMax:80,we:true,note:'Heizungsförderung (KfW 458): 30 % Grundförderung, mit Boni (Klimageschwindigkeit 16 %, Einkommensbonus 40, 30 oder 10 % je nach Haushaltseinkommen) bis 70 %. Für selbstnutzende Eigentümer mit einem zu versteuernden Haushaltseinkommen bis 30.000 € liegt die Obergrenze bei 80 %. Familien mit mindestens einem Kind unter 18 rechnen über den Familienzuschlag 10.000 € vom Einkommen ab, die Grenze liegt dann bei 40.000 €. Förderfähig bis 28.000 € für die 1. Wohneinheit (weitere gestaffelt).',caps:we=>{const c=28000+Math.min(Math.max(we-1,0),5)*15000+Math.max(we-6,0)*8000;return{cap:c,capMax:c,maxZ:c*0.8};}},
+  heizung:{satzMin:30,satzMax:80,we:true,note:'Heizungsförderung (KfW 458): 30 % Grundförderung, mit Boni (Klimageschwindigkeit 16 %, Einkommensbonus 40, 30 oder 10 % je nach Haushaltseinkommen) bis 70 %. Für selbstnutzende Eigentümer mit einem zu versteuernden Haushaltseinkommen bis 30.000 € liegt die Obergrenze bei 80 %. Familien mit mindestens einem Kind unter 18 rechnen über den Familienzuschlag 10.000 € vom Einkommen ab, die Grenze liegt dann bei 40.000 €. Förderfähig bis 28.000 € für die 1. Wohneinheit (weitere gestaffelt). Stand bis 31.01.2027, ab Februar 2027 sinken Grenze und Klimabonus schrittweise. Einkommens- und Klimabonus gelten nur für selbstgenutzte Wohneinheiten.',caps:we=>{const c=28000+Math.min(Math.max(we-1,0),5)*15000+Math.max(we-6,0)*8000;return{cap:c,capMax:c,maxZ:c*0.8};}},
   daemmung:{satzMin:15,satzMax:20,we:true,note:'BAFA-Einzelmaßnahme an der Gebäudehülle (Dämmung): 15 % Zuschuss. Mit gefördertem iSFP kommen 5 Prozentpunkte hinzu, allerdings nur auf den Teil der Kosten oberhalb der Grenze ohne iSFP. Förderfähig bis 30.000 € für die 1. Wohneinheit, je 15.000 € für die 2. bis 6. und je 8.000 € ab der 7. Wohneinheit; mit iSFP 60.000 €, je 30.000 € und je 15.000 €.',caps:we=>({cap:30000+Math.min(Math.max(we-1,0),5)*15000+Math.max(we-6,0)*8000,capMax:60000+Math.min(Math.max(we-1,0),5)*30000+Math.max(we-6,0)*15000}),calc:(cost,cp)=>({low:Math.min(cost,cp.cap)*0.15,high:Math.min(cost,cp.cap)*0.15+Math.max(0,Math.min(cost,cp.capMax)-cp.cap)*0.20})},
   fenster:{satzMin:15,satzMax:20,we:true,note:'BAFA-Einzelmaßnahme (Fenster/Außentüren): 15 % Zuschuss. Mit gefördertem iSFP kommen 5 Prozentpunkte hinzu, allerdings nur auf den Teil der Kosten oberhalb der Grenze ohne iSFP. Förderfähig bis 30.000 € für die 1. Wohneinheit, je 15.000 € für die 2. bis 6. und je 8.000 € ab der 7. Wohneinheit; mit iSFP 60.000 €, je 30.000 € und je 15.000 €.',caps:we=>({cap:30000+Math.min(Math.max(we-1,0),5)*15000+Math.max(we-6,0)*8000,capMax:60000+Math.min(Math.max(we-1,0),5)*30000+Math.max(we-6,0)*15000}),calc:(cost,cp)=>({low:Math.min(cost,cp.cap)*0.15,high:Math.min(cost,cp.cap)*0.15+Math.max(0,Math.min(cost,cp.capMax)-cp.cap)*0.20})},
-  komplett:{satzMin:0,satzMax:10,kredit:true,we:true,note:'KfW-Effizienzhaus (Kredit bis 150.000 € je Wohneinheit): Der Tilgungszuschuss hängt von der Effizienzhaus-Stufe ab. Die Erneuerbare-Energien-Klasse ist inzwischen Standard, die Tilgungszuschüsse sind dafür niedriger und der Zinsvorteil ist höher. Bei den Stufen Effizienzhaus 85 EE und 70 EE gibt es keinen Tilgungszuschuss mehr, dort zählt allein der günstige Zins. Für unsanierte Altbauten und für serielles Sanieren kommen weitere Prozentpunkte hinzu. Grobe Orientierung, maßgeblich ist das aktuelle KfW-Merkblatt.',caps:we=>({cap:we*150000,capMax:we*150000})},
-  kfw266:{satzMin:30,satzMax:30,we:true,weLbl:'neue Wohneinheiten',note:'Gewerbe zu Wohnen (KfW 266): Zuschuss von 30 % der reinen Umbaukosten der Umnutzung. Förderfähig bis 100.000 € je neuer Wohneinheit, entspricht bis 30.000 € Zuschuss je WE; Unternehmens-Deckel 300.000 € (De-minimis). Nur die Umbaukosten der Umnutzung zählen, nicht die energetische Sanierung. Voraussetzung: mind. Effizienzhaus 85 EE. Mit der BEG (z. B. KfW 261) kombinierbar.',caps:we=>{const c=we*100000;return{cap:c,capMax:c,maxZ:Math.min(we*30000,300000)};}}
+  komplett:{satzMin:0,satzMax:10,kredit:true,we:true,note:'KfW-Effizienzhaus (Kredit bis 150.000 € je Wohneinheit): Der Tilgungszuschuss hängt von der Effizienzhaus-Stufe ab. Die Erneuerbare-Energien-Klasse ist inzwischen Standard, die Tilgungszuschüsse sind dafür niedriger und der Zinsvorteil ist höher. Bei den Stufen Effizienzhaus 85 EE und 70 EE gibt es keinen Tilgungszuschuss mehr, dort zählt allein der günstige Zins. Mit Boni sind bis 40 % möglich: Nachhaltigkeitsklasse (NH) plus 5, Worst Performing Building plus 10, serielles Sanieren plus 15 Prozentpunkte. Grobe Orientierung, maßgeblich ist das aktuelle KfW-Merkblatt.',caps:we=>({cap:we*150000,capMax:we*150000})},
+  kfw266:{satzMin:30,satzMax:30,we:true,weLbl:'neue Wohneinheiten',note:'Gewerbe zu Wohnen (KfW 266): Zuschuss von 30 % der reinen Umbaukosten der Umnutzung. Förderfähig bis 100.000 € je neuer Wohneinheit, entspricht bis 30.000 € Zuschuss je WE; Unternehmens-Deckel 300.000 € (De-minimis). Nur die Umbaukosten der Umnutzung zählen, nicht die energetische Sanierung. Voraussetzung: mind. Effizienzhaus 85 EE. Anträge nach heutigem Stand bis 31.12.2026. Mit der BEG (z. B. KfW 261) kombinierbar.',caps:we=>{const c=we*100000;return{cap:c,capMax:c,maxZ:Math.min(we*30000,300000)};}},
+  /* Nichtwohngebäude: gerechnet über die Nettogrundfläche (NGF) */
+  nwgEm:{satzMin:15,satzMax:15,ngf:true,note:'BAFA-Einzelmaßnahme am Nichtwohngebäude: 15 % Zuschuss. Förderfähig bis 500 € je m² Nettogrundfläche und Kalenderjahr, gemeinsam für Hülle, Anlagentechnik und Heizungsoptimierung. Fachplanung und Baubegleitung zusätzlich mit 50 %, bis 5 € je m² und höchstens 20.000 € im Jahr.',caps:a=>({cap:a*500,capMax:a*500})},
+  nwgOpt:{satzMin:15,satzMax:15,ngf:true,note:'Heizungsoptimierung am Nichtwohngebäude: 15 % Zuschuss, nur bei Gebäuden bis 1.000 m² beheizter Fläche. Die Grenze von 500 € je m² Nettogrundfläche und Kalenderjahr teilt sie sich mit Hülle und Anlagentechnik.',caps:a=>({cap:a*500,capMax:a*500})},
+  nwgHzg:{satzMin:30,satzMax:30,ngf:true,note:'Heizung im Nichtwohngebäude (KfW 522, Kommunen KfW 422): 30 % Zuschuss. Förderfähig bis 28.000 € für die ersten 150 m², darüber 197 € je m² bis 400 m², 118 € je m² bis 1.000 m² und 79 € je m² darüber. Die Grenze gilt je Gebäude insgesamt. Stand bis 31.01.2027, danach sinken die Werte leicht. Die Optimierung einer bestehenden Heizung fördert das BAFA mit 15 % (Gebäude bis 1.000 m² beheizter Fläche).',caps:a=>{const c=28000+197*Math.max(0,Math.min(a,400)-150)+118*Math.max(0,Math.min(a,1000)-400)+79*Math.max(0,a-1000);return{cap:c,capMax:c};}},
+  nwgEg:{satzMin:0,satzMax:40,kredit:true,ngf:true,note:'Effizienzgebäude Nichtwohngebäude (KfW 263): Kredit bis 2.000 € je m² Nettogrundfläche, höchstens 10 Mio. € je Vorhaben. Tilgungszuschuss je nach Stufe 0 bis 10 %, mit Boni (NH plus 5, Worst Performing Building plus 10, serielles Sanieren plus 15) bis 40 %. Kommunen erhalten einen Zuschuss bis 55 %.',caps:a=>{const c=Math.min(a*2000,10000000);return{cap:c,capMax:c};}}
 };
 let curMeasure=null;
 function eur(n){return Math.round(n).toLocaleString('de-DE')+' €'}
 function parseCost(s){return parseInt((s||'').replace(/[^\d]/g,''),10)||0}
-function weStep(d){const i=document.getElementById('calc-we');i.value=Math.max(1,(parseInt(i.value,10)||1)+d);calcUpdate();}
-function setupCalc(m){curMeasure=m;document.getElementById('calc-cost').value='';document.getElementById('calc-we').value=1;
-  document.getElementById('cf-we').style.display=MEASURES[m].we?'block':'none';
-  document.getElementById('cf-we-lbl').textContent=MEASURES[m].weLbl||'Wohneinheiten';
+function weStep(d){const i=document.getElementById('calc-we'),g=MEASURES[curMeasure]&&MEASURES[curMeasure].ngf;i.value=Math.max(g?50:1,(parseInt(i.value.replace(/[^\d]/g,''),10)||(g?500:1))+d*(g?50:1));calcUpdate();}
+function setupCalc(m){curMeasure=m;const M=MEASURES[m],wi=document.getElementById('calc-we');document.getElementById('calc-cost').value='';wi.value=M.ngf?500:1;
+  wi.readOnly=!M.ngf;wi.tabIndex=M.ngf?0:-1;wi.inputMode='numeric';wi.oninput=M.ngf?calcUpdate:null;wi.setAttribute('aria-label',M.ngf?'Nettogrundfläche in m²':'Anzahl Wohneinheiten');
+  document.getElementById('cf-we').style.display=(M.we||M.ngf)?'block':'none';
+  document.getElementById('cf-we-lbl').textContent=M.ngf?'Nettogrundfläche (m²)':(M.weLbl||'Wohneinheiten');
   document.getElementById('calc-note').textContent=MEASURES[m].note;calcUpdate();}
 function calcUpdate(){
   const m=MEASURES[curMeasure];if(!m)return;
   const cost=parseCost(document.getElementById('calc-cost').value),out=document.getElementById('calc-out');
-  const we=Math.max(1,parseInt(document.getElementById('calc-we').value,10)||1);
+  const we=Math.max(1,parseInt((document.getElementById('calc-we').value||'').replace(/[^\d]/g,''),10)||1);
   const cp=m.caps(we);
-  document.getElementById('calc-cap').textContent='Förderfähige Kosten: bis '+eur(cp.cap)+(cp.capMax>cp.cap?' (mit iSFP bis '+eur(cp.capMax)+')':'')+(m.we&&we>1?' · '+we+' '+(m.weLbl||'Wohneinheiten'):'');
+  document.getElementById('calc-cap').textContent=(m.kredit&&m.ngf?'Kreditrahmen: bis ':'Förderfähige Kosten: bis ')+eur(cp.cap)+(cp.capMax>cp.cap?' (mit iSFP bis '+eur(cp.capMax)+')':'')+(m.ngf?' · '+we.toLocaleString('de-DE')+' m² Nettogrundfläche':(m.we&&we>1?' · '+we+' '+(m.weLbl||'Wohneinheiten'):''));
   if(!cost){out.innerHTML='';return;}
   let low,high;
   if(m.calc){const r=m.calc(cost,cp);low=r.low;high=r.high;}
@@ -194,18 +245,19 @@ function calcUpdate(){
     `<div class="calc-box eig"><div class="v">${ev}</div><div class="k">Geschätzter Eigenanteil (ca.)</div></div>`;
 }
 let curGoal=null,lastGoal=null,lastFocus='',lastGoalLabel='',lastSub='',wzUnlockedPaths={},curPathKey='',preResStep='wz-q2';
-const FORM={sanieren:'Bestand sanieren',neubau:'Neu bauen',invest:'Kaufen & investieren'};
+const FORM={sanieren:'Bestand sanieren',neubau:'Neu bauen',invest:'Kaufen & investieren',nwg:'Gewerbe / Nichtwohngebäude',nwgb:'Gewerbe / Nichtwohngebäude',nwgn:'Gewerbe / Nichtwohngebäude'};
 const GOALKEY={'Bestand sanieren':'sanieren','Neu bauen':'neubau','Kaufen & investieren':'invest','Noch unklar':null};
 function populateDetail(disp){
   const det=document.getElementById('vorhaben-detail');if(!det)return;
   if(disp==='Noch unklar'){det.innerHTML='<option selected>Noch unklar</option>';det.disabled=true;return;}
-  if(disp==='Gewerbe / Nichtwohngebäude'){det.disabled=false;det.innerHTML='<option value="" disabled selected>Bitte auswählen …</option>'+['Energieberatung (Sanierungsfahrplan NWG)','Sanierung mit Förderung','Neubau','Noch unklar'].map(o=>`<option value="${o}">${o}</option>`).join('');return;}
+  if(disp==='Gewerbe / Nichtwohngebäude'){det.disabled=false;det.innerHTML='<option value="" disabled selected>Bitte auswählen …</option>'+['Energieberatung (Sanierungsfahrplan NWG)','Einzelmaßnahmen','Komplettsanierung','Neubau','Noch unklar'].map(o=>`<option value="${o}">${o}</option>`).join('');return;}
   const k=GOALKEY[disp];
   if(!k){det.innerHTML='<option value="" disabled selected>Bitte auswählen …</option>';det.disabled=true;return;}
   det.disabled=false;det.innerHTML='<option value="" disabled selected>Bitte auswählen …</option>'+WZ[k].subs.map(s=>`<option value="${s.l}">${s.dl||s.l}</option>`).join('');
 }
 function presetInvest(detailVal){
   const sel=document.getElementById('vorhaben');if(!sel)return;
+  if(window.jmrGebaeude)jmrGebaeude('Wohngebäude');
   sel.value='Kaufen & investieren';populateDetail(sel.value);
   const det=document.getElementById('vorhaben-detail');
   if(det){det.disabled=false;det.value=detailVal;}
@@ -250,8 +302,10 @@ function wzToContact(){
   if(!lastGoal)return;
   const sel=document.getElementById('vorhaben');
   if(sel&&FORM[lastGoal]){
+    if(window.jmrGebaeude)jmrGebaeude(/^nwg/.test(lastGoal)?'Nichtwohngebäude':'Wohngebäude');
     sel.value=FORM[lastGoal];populateDetail(FORM[lastGoal]);
     const det=document.getElementById('vorhaben-detail');if(det&&lastSub)det.value=lastSub;
+    if(/^nwg/.test(lastGoal)){const ka=document.getElementById('kf-art');if(ka&&lastArt)ka.value=lastArt;const kn=document.getElementById('kf-ngf');if(kn&&lastNgf)kn.value=lastNgf;}
     sel.style.borderColor='var(--steel)';sel.style.boxShadow='0 0 0 3px rgba(31,111,165,.18)';setTimeout(()=>{sel.style.boxShadow=''},1600);
   }
   // Förder-Check-Eingaben/Berechnung als verstecktes Feld ans Formular übergeben (erscheint in der Formspree-Mail)
@@ -259,12 +313,13 @@ function wzToContact(){
   if(hf){
     const parts=[];
     if(lastGoalLabel)parts.push('Ziel: '+lastGoalLabel);
+    if(lastArt&&/^nwg/.test(lastGoal))parts.push('Gebäudeart: '+lastArt);
     if(lastSub)parts.push('Maßnahme: '+lastSub);
     else if(lastFocus)parts.push('Fokus: '+lastFocus);
     const costEl=document.getElementById('calc-cost');
     if(costEl&&costEl.value.trim())parts.push('Geplante Kosten: '+costEl.value.trim()+' €');
     const weWrap=document.getElementById('cf-we'),weEl=document.getElementById('calc-we');
-    if(weWrap&&weWrap.style.display!=='none'&&weEl&&weEl.value&&weEl.value!=='1')parts.push('Wohneinheiten: '+weEl.value);
+    if(weWrap&&weWrap.style.display!=='none'&&weEl&&weEl.value&&(weEl.value!=='1'||!weEl.readOnly))parts.push((weEl.readOnly?'Wohneinheiten: ':'Nettogrundfläche: ')+weEl.value+(weEl.readOnly?'':' m²'));
     const out=document.getElementById('calc-out');
     if(out&&out.textContent.trim())parts.push('Berechnung: '+out.textContent.replace(/\s+/g,' ').trim());
     hf.value=parts.join(' | ');
@@ -277,11 +332,12 @@ function wzGoal(k){curGoal=k;const d=WZ[k];
   bindGlass();
   show('wz-q2');
 }
-function wzSub(i){const d=WZ[curGoal],sub=d.subs[i];lastGoal=curGoal;lastGoalLabel=d.label;lastFocus=sub.f;lastSub=sub.l;curPathKey=curGoal+'|'+sub.l;
+function wzSub(i){const d=WZ[curGoal],sub=d.subs[i];lastGoal=curGoal;lastGoalLabel=d.label;lastFocus=sub.f;lastSub=sub.fv||sub.l;lastNgf=sub.ngf||'';curPathKey=curGoal+'|'+sub.l;
   document.getElementById('res-ic').textContent=d.ic;
   document.getElementById('res-title').textContent=sub.title||d.title;
   document.getElementById('res-sub').innerHTML=sub.sub||d.sub;
   document.getElementById('res-focus').textContent='Fokus: '+sub.f;
+  var nd=document.querySelector('#wz-res .res-nudge');if(nd){nd.textContent=/^nwg/.test(curGoal)?'Nächster Schritt: Im kostenlosen Erstgespräch klären wir, welcher Weg zu Ihrem Gebäude passt und welche Förderung sich daraus ergibt.':'Nächster Schritt: Im kostenlosen Erstgespräch gehen wir ins Detail und finden den Weg, der sich für Sie wirklich lohnt (z. B. ob ein iSFP sinnvoll ist oder welche Maßnahmen wirklich Sinn machen und welche nicht).';}
   const calc=document.getElementById('res-calc'),fg=document.getElementById('res-foerder');
   const isCalc=!!sub.m;
   if(isCalc){fg.style.display='none';fg.innerHTML='';calc.style.display='block';setupCalc(sub.m);}
@@ -292,9 +348,15 @@ function wzSub(i){const d=WZ[curGoal],sub=d.subs[i];lastGoal=curGoal;lastGoalLab
   else{show('wz-contact');}
 }
 function wzBack(){show(preResStep)}
-function wzReset(){curGoal=null;show('wz-q1')}
+function wzReset(){var g=curGoal;curGoal=null;show(/^nwg/.test(g||'')?'wz-q1n':'wz-q1')}
+const NWG_ART=[['Büro / Verwaltung','Büro, Rathaus, Verwaltung'],['Praxis','Arzt-, Zahnarzt-, Therapiepraxis'],['Handel','Laden, Supermarkt, Kaufhaus'],['Hotel / Gastronomie','Hotel, Pension, Restaurant'],['Werkstatt / Halle','Werkstatt, Lager, Produktion'],['Schule / Kita / Sporthalle','Bildung und Sport'],['Vereinsheim / Gemeindehaus','Verein, Kirche, Gemeinde'],['Wohn- und Geschäftshaus','Wohnungen mit Laden oder Büro'],['Sonstiges','anderes Nichtwohngebäude']];
+let lastArt='',lastNgf='';
+function wzBau(b){if(b==='nwg'){lastArt='';show('wz-qart');}else{lastArt='';show('wz-q1');}}
+function wzArt(i){lastArt=NWG_ART[i][0];show('wz-q1n');}
+(function(){var o=document.getElementById('art-opts');if(o)o.innerHTML=NWG_ART.map((a,i)=>`<button class="wz-opt" onclick="wzArt(${i})"><span class="opt-txt"><strong>${a[0]}</strong><span class="opt-d">${a[1]}</span></span></button>`).join('');})();
+function wzNwg(k){wzGoal(k==='sanieren'?'nwg':k==='beratung'?'nwgb':'nwgn');}
 function wzCostNext(){if(wzUnlockedPaths[curPathKey]){show('wz-res');}else{show('wz-contact');}}
-function buildFcSummary(){var parts=[];if(lastGoalLabel)parts.push('Ziel: '+lastGoalLabel);if(lastSub)parts.push('Maßnahme: '+lastSub);else if(lastFocus)parts.push('Fokus: '+lastFocus);var costEl=document.getElementById('calc-cost');if(costEl&&costEl.value.trim())parts.push('Geplante Kosten: '+costEl.value.trim()+' €');var weWrap=document.getElementById('cf-we'),weEl=document.getElementById('calc-we');if(weWrap&&weWrap.style.display!=='none'&&weEl&&weEl.value&&weEl.value!=='1')parts.push('Wohneinheiten: '+weEl.value);var out=document.getElementById('calc-out');if(out&&out.textContent.trim())parts.push('Berechnung: '+out.textContent.replace(/\s+/g,' ').trim());return parts.join(' | ');}
+function buildFcSummary(){var parts=[];if(lastGoalLabel)parts.push('Ziel: '+lastGoalLabel);if(lastArt&&/^nwg/.test(lastGoal))parts.push('Gebäudeart: '+lastArt);if(lastSub)parts.push('Maßnahme: '+lastSub);else if(lastFocus)parts.push('Fokus: '+lastFocus);var costEl=document.getElementById('calc-cost');if(costEl&&costEl.value.trim())parts.push('Geplante Kosten: '+costEl.value.trim()+' €');var weWrap=document.getElementById('cf-we'),weEl=document.getElementById('calc-we');if(weWrap&&weWrap.style.display!=='none'&&weEl&&weEl.value&&(weEl.value!=='1'||!weEl.readOnly))parts.push((weEl.readOnly?'Wohneinheiten: ':'Nettogrundfläche: ')+weEl.value+(weEl.readOnly?'':' m²'));var out=document.getElementById('calc-out');if(out&&out.textContent.trim())parts.push('Berechnung: '+out.textContent.replace(/\s+/g,' ').trim());return parts.join(' | ');}
 (function(){var form=document.getElementById('wzForm');if(!form)return;var status=document.getElementById('wzStatus'),btn=document.getElementById('wzSubmit');form.addEventListener('submit',async function(e){e.preventDefault();if(wzUnlockedPaths[curPathKey]){show('wz-res');return;}var fc=document.getElementById('wz-fc');if(fc)fc.value=buildFcSummary();btn.disabled=true;btn.style.opacity='.6';try{var res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});if(res.ok){if(window.jmrTrackConversion){window.jmrTrackConversion();}if(window.jmrTrackEvent){window.jmrTrackEvent('generate_lead',{stelle:'foerder_check'});}wzUnlockedPaths[curPathKey]=true;btn.disabled=false;btn.style.opacity='';show('wz-res');}else{if(window.turnstile)turnstile.reset();status.hidden=false;status.className='kf-status err';status.textContent='Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder rufen Sie uns an: 0681 9697198.';btn.disabled=false;btn.style.opacity='';}}catch(err){if(window.turnstile)turnstile.reset();status.hidden=false;status.className='kf-status err';status.textContent='Keine Verbindung. Bitte versuchen Sie es erneut oder rufen Sie uns an: 0681 9697198.';btn.disabled=false;btn.style.opacity='';}});})();
 /* Detail-Dropdown initial befüllen */
 populateDetail(document.getElementById('vorhaben').value);
@@ -344,7 +406,7 @@ populateDetail(document.getElementById('vorhaben').value);
     var loc=stelle(el);
     if(href.indexOf('tel:')===0){var sp=!!(window.jmrIsSmartphone&&window.jmrIsSmartphone());window.jmrTrackEvent('klick_telefon',{stelle:loc,geraet:sp?'smartphone':'andere'});var stC=null;try{stC=JSON.parse(localStorage.getItem('jmr-consent-v2')||'null');}catch(x){}if(sp&&stC&&stC.marketing&&typeof window.gtag==='function'){window.gtag('event','conversion',{'send_to':'AW-18244917669/8rLHCIeUs8gcEKWz7ftD'});}}
     else if(href.indexOf('mailto:')===0){window.jmrTrackEvent('klick_email',{stelle:loc});if(window.jmrAdsConversion){window.jmrAdsConversion('email');}}
-    else if(el.classList&&el.classList.contains('wz-opt')){var ot=el.querySelector('strong');window.jmrTrackEvent('foerdercheck_select',{schritt:/wzGoal/.test(el.getAttribute('onclick')||'')?'ziel':'massnahme',auswahl:(ot?ot.textContent:txt).trim(),stelle:'startseite'});}
+    else if(el.classList&&el.classList.contains('wz-opt')){var ot=el.querySelector('strong');window.jmrTrackEvent('foerdercheck_select',{schritt:/wzBau/.test(el.getAttribute('onclick')||'')?'gebaeude':/wzArt/.test(el.getAttribute('onclick')||'')?'gebaeudeart':(/wzGoal|wzNwg/.test(el.getAttribute('onclick')||'')?'ziel':'massnahme'),auswahl:(ot?ot.textContent:txt).trim(),stelle:'startseite'});}
     else if(href.indexOf('faq')===0||/faq\.html$/.test(href)){window.jmrTrackEvent('klick_faq',{stelle:loc});}
     else if(href.indexOf('#kontakt')===0||href.indexOf('/#kontakt')===0||href.indexOf('/erstgespraech')===0){window.jmrTrackEvent('klick_erstgespraech_'+loc,{label:txt});window.jmrTrackEvent('klick_formular_button',{stelle:loc,label:txt});if(window.jmrAdsConversion){window.jmrAdsConversion('formular_button');}}
     else if(href.indexOf('#wegweiser')===0){window.jmrTrackEvent('klick_foerdercheck_'+loc,{label:txt});}

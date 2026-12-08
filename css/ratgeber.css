@@ -87,3 +87,32 @@
 .rg-art .rg-crumb{justify-content:flex-start}
 .rg-art .rg-lead{max-width:none}
 .rg-art .rg-figure{width:100%}
+
+/* ===== Neues Ratgeber-Layout im Startseiten-Design (08.12.2026) ===== */
+.rg .rg-crumb{margin-bottom:1.1rem}
+.rg .sx-hero h1{font-size:clamp(2rem,3.8vw,3.2rem)}
+.rg .rg-meta{margin-top:0;padding-top:1.1rem;border-top:1px solid var(--line);max-width:600px}
+.rg-article{padding:clamp(40px,6vh,72px) 0 clamp(56px,8vh,96px)}
+.rg-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.rg-grid .rg-body{margin:0;max-width:740px}
+.rg-aside{position:sticky;top:96px;display:grid;gap:1.2rem}
+.rg-toc{background:#fff;border:1px solid var(--line);padding:1.3rem 1.4rem}
+.rg-toc .sx-eye{margin-bottom:.8rem}
+.rg-toc nav{display:flex;flex-direction:column}
+.rg-toc a{font-size:.9rem;line-height:1.4;color:#2c3d4a;padding:.5rem 0;border-top:1px solid var(--line)}
+.rg-toc a:hover{color:var(--green-d)}
+.rg-side-cta{background:var(--ink);color:var(--ink-text);padding:1.4rem}
+.rg-side-cta h3{color:#fff;font-size:1.2rem;margin-bottom:.4rem}
+.rg-side-cta p{font-size:.92rem;line-height:1.55;margin-bottom:1rem}
+.rg-tldr,.rg-note,.rg-table-wrap,.rg-cta{border-radius:0}
+.rg-tldr{border-left-width:3px}
+.rg-cta{background:var(--ink)}
+.rg-num{border-radius:0;background:var(--ink)}
+.rg-body .grad,.rg .sx-hero h1 .grad{background:none;-webkit-text-fill-color:currentColor;color:var(--green)}
+.rg-zwei{grid-template-columns:repeat(2,1fr)}
+.rg .sx-wk .rg-date{margin:.7rem 0 0;font-size:.78rem}
+@media(max-width:980px){.rg-grid{grid-template-columns:1fr}.rg-aside{position:static}.rg-toc{display:none}}
+@media(max-width:640px){.rg-zwei{grid-template-columns:1fr}}
+/* Feinschliff 08.12.2026: Artikel auf dem Handy nicht breiter als der Bildschirm, Tabellen seitlich scrollbar */
+@media(max-width:980px){.rg-grid{grid-template-columns:minmax(0,1fr)}}
+.rg-body table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}

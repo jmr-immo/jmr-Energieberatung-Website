@@ -3,7 +3,7 @@ var GOAL_DETAILS={
   'Bestand sanieren':['Dach / oberste Geschossdecke','Fassade','Fenster & Türen','Keller / Kellerdecke','Heizung','Komplettsanierung'],
   'Kaufen & investieren':['Gewerbe zu Wohnen','Jung kauft Alt','Kaufen & sanieren'],
   'Neu bauen':['Einfamilienhaus','Mehrfamilienhaus','Bauträger / Projekt'],
-  'Gewerbe / Nichtwohngebäude':['Energieberatung (Sanierungsfahrplan NWG)','Sanierung mit Förderung','Neubau','Noch unklar']
+  'Gewerbe / Nichtwohngebäude':['Energieberatung (Sanierungsfahrplan NWG)','Einzelmaßnahmen','Komplettsanierung','Neubau','Noch unklar']
 };
 function populateDetail(disp){
   var det=document.getElementById('vorhaben-detail');if(!det)return;
