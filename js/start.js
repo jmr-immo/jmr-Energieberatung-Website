@@ -658,9 +658,8 @@ function animVB(to,done){if(MOB())return animVBcss(to,done);const b=svg.viewBox.
     if(p<1)vbRAF=requestAnimationFrame(tick);else{svg.setAttribute('viewBox',to.join(' '));vbBusy=false;svg.classList.remove('moving');done&&done();}})(t0);}
 
 /* ---------- Regler ---------- */
-function setClip(x){cL.setAttribute('width',x+200);cR.setAttribute('x',x);cR.setAttribute('width',1000-x);divLine.setAttribute('x1',x);divLine.setAttribute('x2',x);}
+function setClip(x){cL.setAttribute('width',x+200);cR.setAttribute('x',x);cR.setAttribute('width',1000-x);divLine.setAttribute('x1',x);divLine.setAttribute('x2',x);divHit.setAttribute('x',x-16);divGrip.setAttribute('transform',`translate(${x} 300)`);}
 function setSplit(x){const [a,b]=lim();split=Math.max(a,Math.min(b,x));setClip(split);
-  divHit.setAttribute('x',split-16);divGrip.setAttribute('transform',`translate(${split} 300)`);
   lL.style.opacity=split<300?0:1;lR.style.opacity=split>520?0:1;
   {const [a,b]=lim();divider.setAttribute('aria-valuenow',Math.round((split-a)/(b-a)*100));}}
 function full(s){if(s){cL.setAttribute('width',0);cR.setAttribute('x',-200);cR.setAttribute('width',1200);}else{cL.setAttribute('width',1200);cR.setAttribute('x',1200);cR.setAttribute('width',0);}}
@@ -696,10 +695,10 @@ function sway(){if(RM)return;const tok=++swayTok,c=400;let t0=null;
 /* ---------- Zoom & Detail ---------- */
 // Regler gleitet zur Seite statt zu springen (Hineinzoomen: ganz saniert, Zurück: wieder zur alten Stelle)
 function slideClip(a,z,dur,done){cancelAnimationFrame(wipeRAF);cancelAnimationFrame(animRAF);
-  if(RM){done&&done();return;}const t0=performance.now();
+  if(RM){done&&done();return;}const t0=performance.now();svg.classList.add('gleit');
   (function t(n){let p=Math.min(1,(n-t0)/dur);p=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;setClip(a+(z-a)*p);
-    if(p<1)wipeRAF=requestAnimationFrame(t);else done&&done();})(t0);}
-function wipe(s){const b=svg.viewBox.baseVal;if(RM){full(s);return;}cancelAnimationFrame(wipeRAF);
+    if(p<1)wipeRAF=requestAnimationFrame(t);else{svg.classList.remove('gleit');done&&done();}})(t0);}
+function wipe(s){const b=svg.viewBox.baseVal;if(RM){full(s);return;}cancelAnimationFrame(wipeRAF);svg.classList.remove('gleit');
   const a=s?b.x+b.width+4:b.x-4,z=s?b.x-4:b.x+b.width+4,t0=performance.now();svg.classList.add('wiping');
   (function t(n){let p=Math.min(1,(n-t0)/650);p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;setClip(a+(z-a)*p);if(p<1)wipeRAF=requestAnimationFrame(t);else{svg.classList.remove('wiping');full(s);}})(t0);}
 function setState(s,animate){san=s;compose();if(animate)wipe(s);else full(s);

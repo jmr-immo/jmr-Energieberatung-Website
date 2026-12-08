@@ -86,3 +86,10 @@
 
 @media(max-width:1000px){.ft-grid{grid-template-columns:1fr 1fr}.ft-main{grid-column:1/-1}}
 @media(max-width:560px){.ft-grid{gap:2rem 1.2rem}}
+/* Feine Verlaufslinie an dunklen Sektionen, wie oben am Footer */
+section.dark{position:relative}
+section.dark::before,section.dark::after{content:"";position:absolute;left:0;right:0;height:1px;pointer-events:none;z-index:1;background:linear-gradient(90deg,transparent,rgba(75,163,214,.45),rgba(31,168,90,.45),transparent)}
+section.dark::before{top:0}section.dark::after{bottom:0}
+section.dark:has(+ footer.ftr)::after{display:none}
+/* Kein Strich vor den kleinen Überschriften (Vorgabe Jérôme 08.12.2026) */
+.mono-row::before,.sx-eye::before{display:none!important}

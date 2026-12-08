@@ -710,3 +710,5 @@ section{padding:var(--pad) 0;position:relative;overflow-x:clip}
 
 /* Interaktives Haus: Animationen ruhen außerhalb des Bildschirms und während der Zoomfahrt */
 .hx .hx-svg.ruhig *,.hx .hx-svg.moving *{animation-play-state:paused!important}
+.hx .hx-svg.gleit .divider{opacity:1!important;transition:none}
+.hx .hx-svg.gleit .grip{display:inline}

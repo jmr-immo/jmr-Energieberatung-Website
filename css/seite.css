@@ -203,3 +203,5 @@ body.sx{--mono:var(--sans,'Inter',sans-serif);--steel:#1F6FA5;--green:#1FA85A;--
 .sx .sx-hero h1{font-weight:600}
 /* Feinschliff 08.12.2026: Bildunterschrift im Hero mobil unter das Bild, damit sie nichts verdeckt */
 @media(max-width:640px){.sx-hero-img figcaption{position:static;max-width:none;box-shadow:none;background:none;padding:.7rem 0 0}.sx-hero-img.quer img,.sx-hero-img img{aspect-ratio:4/3.3}}
+.sx-hero h1 .g{display:block}
+@media(min-width:901px) and (max-width:1240px){.sx-facts b{font-size:1.25rem}.sx-facts span{font-size:.8rem}}
