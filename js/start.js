@@ -192,9 +192,13 @@ const WZ={
     sub:'Für den klimafreundlichen Neubau eines Nichtwohngebäudes ist die Ökobilanz (LCA) der Nachweis für die KfW-Förderung. Wir erstellen sie und begleiten den Bau.',
     foerder:[],
     subs:[
-      {l:'Unternehmen oder privat',fv:'Neubau',f:'Klimafreundlicher Neubau NWG, KfW-Kredit',d:'Firma, Selbstständige, Privatperson, Verein.',
-        title:'Neubau: KfW-Kredit für Nichtwohngebäude',
-        sub:'Den klimafreundlichen Neubau eines Nichtwohngebäudes fördert die KfW mit einem zinsgünstigen Kredit. Nachweis ist die Ökobilanz (LCA), die wir erstellen. Wir begleiten den Bau bis zur Bestätigung.',
+      {l:'Unternehmen',fv:'Neubau',f:'Klimafreundlicher Neubau NWG, KfW-Kredit (Unternehmen)',d:'Firma, Selbstständige, Verein, gemeinnützige Organisation.',
+        title:'Neubau: KfW-Kredit für Unternehmen',
+        sub:'Den klimafreundlichen Neubau eines Nichtwohngebäudes fördert die KfW mit einem zinsgünstigen Kredit, zum Beispiel für Büro, Praxis, Halle oder Vereinsheim. Nachweis ist die Ökobilanz (LCA), die wir erstellen. Wir begleiten den Bau bis zur Bestätigung.',
+        foerder:[{big:'bis 1.500 €',lbl:'KfW-Kredit je m² Nettogrundfläche, höchstens 7,5 Mio. € je Vorhaben'},{big:'bis 2.000 €',lbl:'je m² mit QNG-Siegel, höchstens 10 Mio. € je Vorhaben'},{big:'LCA',lbl:'Ökobilanz als Nachweis für die Förderung'}]},
+      {l:'Privatperson',fv:'Neubau',f:'Klimafreundlicher Neubau NWG, KfW-Kredit (Privatperson)',d:'Sie bauen privat, z. B. ein Büro- oder Geschäftshaus zur Vermietung.',
+        title:'Neubau: KfW-Kredit für Privatpersonen',
+        sub:'Auch Privatpersonen können den klimafreundlichen Neubau eines Nichtwohngebäudes über den zinsgünstigen KfW-Kredit finanzieren, etwa ein Geschäftshaus, das sie vermieten. Nachweis ist die Ökobilanz (LCA), die wir erstellen. Wir begleiten den Bau bis zur Bestätigung.',
         foerder:[{big:'bis 1.500 €',lbl:'KfW-Kredit je m² Nettogrundfläche, höchstens 7,5 Mio. € je Vorhaben'},{big:'bis 2.000 €',lbl:'je m² mit QNG-Siegel, höchstens 10 Mio. € je Vorhaben'},{big:'LCA',lbl:'Ökobilanz als Nachweis für die Förderung'}]},
       {l:'Kommune',fv:'Neubau',f:'Klimafreundlicher Neubau NWG, Zuschuss für Kommunen',d:'Gemeinde, Stadt, Landkreis, Zweckverband.',
         title:'Neubau: Zuschuss für Kommunen',
@@ -308,6 +312,9 @@ function wzToContact(){
     if(/^nwg/.test(lastGoal)){const ka=document.getElementById('kf-art');if(ka&&lastArt)ka.value=lastArt;const kn=document.getElementById('kf-ngf');if(kn&&lastNgf)kn.value=lastNgf;}
     sel.style.borderColor='var(--steel)';sel.style.boxShadow='0 0 0 3px rgba(31,111,165,.18)';setTimeout(()=>{sel.style.boxShadow=''},1600);
   }
+  // Name und Kontaktdaten aus dem Förder-Check übernehmen, damit niemand sie zweimal eintippen muss
+  {const wf=document.getElementById('wzForm'),kf=document.getElementById('kontaktForm');
+   if(wf&&kf)['Vorname','Nachname','Telefon','E-Mail'].forEach(n=>{const a=wf.querySelector('[name="'+n+'"]'),b=kf.querySelector('[name="'+n+'"]');if(a&&b&&a.value.trim()&&!b.value.trim())b.value=a.value.trim();});}
   // Förder-Check-Eingaben/Berechnung als verstecktes Feld ans Formular übergeben (erscheint in der Formspree-Mail)
   const hf=document.getElementById('kf-foerdercheck');
   if(hf){
@@ -316,12 +323,14 @@ function wzToContact(){
     if(lastArt&&/^nwg/.test(lastGoal))parts.push('Gebäudeart: '+lastArt);
     if(lastSub)parts.push('Maßnahme: '+lastSub);
     else if(lastFocus)parts.push('Fokus: '+lastFocus);
+    if(lastSub&&lastFocus&&lastFocus!==lastSub)parts.push('Auswahl: '+lastFocus);
+    if(lastNgf)parts.push('Fläche: '+lastNgf);
     const costEl=document.getElementById('calc-cost');
     if(costEl&&costEl.value.trim())parts.push('Geplante Kosten: '+costEl.value.trim()+' €');
     const weWrap=document.getElementById('cf-we'),weEl=document.getElementById('calc-we');
     if(weWrap&&weWrap.style.display!=='none'&&weEl&&weEl.value&&(weEl.value!=='1'||!weEl.readOnly))parts.push((weEl.readOnly?'Wohneinheiten: ':'Nettogrundfläche: ')+weEl.value+(weEl.readOnly?'':' m²'));
     const out=document.getElementById('calc-out');
-    if(out&&out.textContent.trim())parts.push('Berechnung: '+out.textContent.replace(/\s+/g,' ').trim());
+    if(out&&out.textContent.trim())parts.push('Berechnung: '+Array.from(out.querySelectorAll('*')).filter(function(e){return !e.children.length;}).map(function(e){return e.textContent.replace(/\s+/g,' ').trim();}).filter(Boolean).join(' '));
     hf.value=parts.join(' | ');
   }
 }
@@ -356,7 +365,7 @@ function wzArt(i){lastArt=NWG_ART[i][0];show('wz-q1n');}
 (function(){var o=document.getElementById('art-opts');if(o)o.innerHTML=NWG_ART.map((a,i)=>`<button class="wz-opt" onclick="wzArt(${i})"><span class="opt-txt"><strong>${a[0]}</strong><span class="opt-d">${a[1]}</span></span></button>`).join('');})();
 function wzNwg(k){wzGoal(k==='sanieren'?'nwg':k==='beratung'?'nwgb':'nwgn');}
 function wzCostNext(){if(wzUnlockedPaths[curPathKey]){show('wz-res');}else{show('wz-contact');}}
-function buildFcSummary(){var parts=[];if(lastGoalLabel)parts.push('Ziel: '+lastGoalLabel);if(lastArt&&/^nwg/.test(lastGoal))parts.push('Gebäudeart: '+lastArt);if(lastSub)parts.push('Maßnahme: '+lastSub);else if(lastFocus)parts.push('Fokus: '+lastFocus);var costEl=document.getElementById('calc-cost');if(costEl&&costEl.value.trim())parts.push('Geplante Kosten: '+costEl.value.trim()+' €');var weWrap=document.getElementById('cf-we'),weEl=document.getElementById('calc-we');if(weWrap&&weWrap.style.display!=='none'&&weEl&&weEl.value&&(weEl.value!=='1'||!weEl.readOnly))parts.push((weEl.readOnly?'Wohneinheiten: ':'Nettogrundfläche: ')+weEl.value+(weEl.readOnly?'':' m²'));var out=document.getElementById('calc-out');if(out&&out.textContent.trim())parts.push('Berechnung: '+out.textContent.replace(/\s+/g,' ').trim());return parts.join(' | ');}
+function buildFcSummary(){var parts=[];if(lastGoalLabel)parts.push('Ziel: '+lastGoalLabel);if(lastArt&&/^nwg/.test(lastGoal))parts.push('Gebäudeart: '+lastArt);if(lastSub)parts.push('Maßnahme: '+lastSub);else if(lastFocus)parts.push('Fokus: '+lastFocus);if(lastSub&&lastFocus&&lastFocus!==lastSub)parts.push('Auswahl: '+lastFocus);if(lastNgf)parts.push('Fläche: '+lastNgf);var costEl=document.getElementById('calc-cost');if(costEl&&costEl.value.trim())parts.push('Geplante Kosten: '+costEl.value.trim()+' €');var weWrap=document.getElementById('cf-we'),weEl=document.getElementById('calc-we');if(weWrap&&weWrap.style.display!=='none'&&weEl&&weEl.value&&(weEl.value!=='1'||!weEl.readOnly))parts.push((weEl.readOnly?'Wohneinheiten: ':'Nettogrundfläche: ')+weEl.value+(weEl.readOnly?'':' m²'));var out=document.getElementById('calc-out');if(out&&out.textContent.trim())parts.push('Berechnung: '+Array.from(out.querySelectorAll('*')).filter(function(e){return !e.children.length;}).map(function(e){return e.textContent.replace(/\s+/g,' ').trim();}).filter(Boolean).join(' '));return parts.join(' | ');}
 (function(){var form=document.getElementById('wzForm');if(!form)return;var status=document.getElementById('wzStatus'),btn=document.getElementById('wzSubmit');form.addEventListener('submit',async function(e){e.preventDefault();if(wzUnlockedPaths[curPathKey]){show('wz-res');return;}var fc=document.getElementById('wz-fc');if(fc)fc.value=buildFcSummary();btn.disabled=true;btn.style.opacity='.6';try{var res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});if(res.ok){if(window.jmrTrackConversion){window.jmrTrackConversion();}if(window.jmrTrackEvent){window.jmrTrackEvent('generate_lead',{stelle:'foerder_check'});}wzUnlockedPaths[curPathKey]=true;btn.disabled=false;btn.style.opacity='';show('wz-res');}else{if(window.turnstile)turnstile.reset();status.hidden=false;status.className='kf-status err';status.textContent='Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder rufen Sie uns an: 0681 9697198.';btn.disabled=false;btn.style.opacity='';}}catch(err){if(window.turnstile)turnstile.reset();status.hidden=false;status.className='kf-status err';status.textContent='Keine Verbindung. Bitte versuchen Sie es erneut oder rufen Sie uns an: 0681 9697198.';btn.disabled=false;btn.style.opacity='';}});})();
 /* Detail-Dropdown initial befüllen */
 populateDetail(document.getElementById('vorhaben').value);
@@ -618,7 +627,7 @@ let vbBusy=false;
 function animVB(to){const b=svg.viewBox.baseVal,from=[b.x,b.y,b.width,b.height];
   cancelAnimationFrame(vbRAF);
   if(RM){svg.setAttribute('viewBox',to.join(' '));return;}
-  const inter=vbBusy;vbBusy=true;
+  const inter=vbBusy;vbBusy=true;svg.classList.add('moving');
   const lw=Math.log(to[2]/from[2]),lh=Math.log(to[3]/from[3]),geo=Math.abs(lw)>.18;
   const c0=[from[0]+from[2]/2,from[1]+from[3]/2],c1=[to[0]+to[2]/2,to[1]+to[3]/2];
   const dist=Math.hypot(c1[0]-c0[0],c1[1]-c0[1]),hop=geo?0:Math.min(.28,dist/Math.max(from[2],to[2])*.35);
@@ -630,7 +639,7 @@ function animVB(to){const b=svg.viewBox.baseVal,from=[b.x,b.y,b.width,b.height];
     const q=geo?(from[2]-w)/(from[2]-to[2]):p;
     const cx=c0[0]+(c1[0]-c0[0])*q,cy=c0[1]+(c1[1]-c0[1])*q,W=w*k,H=h*k;
     svg.setAttribute('viewBox',`${cx-W/2} ${cy-H/2} ${W} ${H}`);
-    if(p<1)vbRAF=requestAnimationFrame(tick);else{svg.setAttribute('viewBox',to.join(' '));vbBusy=false;}})(t0);}
+    if(p<1)vbRAF=requestAnimationFrame(tick);else{svg.setAttribute('viewBox',to.join(' '));vbBusy=false;svg.classList.remove('moving');}})(t0);}
 
 /* ---------- Regler ---------- */
 function setClip(x){cL.setAttribute('width',x+200);cR.setAttribute('x',x);cR.setAttribute('width',1000-x);divLine.setAttribute('x1',x);divLine.setAttribute('x2',x);}
@@ -662,10 +671,15 @@ svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',e
 divider.addEventListener('keydown',e=>{if(cur)return;if(e.key==='ArrowLeft'){mark();setSplit(split-20);e.preventDefault();}if(e.key==='ArrowRight'){mark();setSplit(split+20);e.preventDefault();}});
 svg.addEventListener('click',e=>{if(cur&&!e.target.closest('.hot'))reset();});
 function animSplit(to){cancelAnimationFrame(animRAF);if(RM){setSplit(to);return;}const from=split,t0=performance.now();(function t(n){let p=Math.min(1,(n-t0)/380);p=1-Math.pow(1-p,3);setSplit(from+(to-from)*p);if(p<1)animRAF=requestAnimationFrame(t);})(t0);}
-(function sway(){if(RM)return;let t0=null;function tick(t){if(touched||cur)return;if(t0===null)t0=t;setSplit(400+16*Math.sin((t-t0)/4200*Math.PI*2));requestAnimationFrame(tick);}
+(function sway(){if(RM)return;let t0=null;function tick(t){if(touched||cur)return;if(t0===null)t0=t;const d=t-t0;if(d>8400){setSplit(400);return;}setSplit(400+16*Math.sin(d/4200*Math.PI*2));animRAF=requestAnimationFrame(tick);}
   const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){requestAnimationFrame(tick);io.disconnect();}},{threshold:.4});io.observe(svg);})();
 
 /* ---------- Zoom & Detail ---------- */
+// Regler gleitet zur Seite statt zu springen (Hineinzoomen: ganz saniert, Zurück: wieder zur alten Stelle)
+function slideClip(a,z,dur,done){cancelAnimationFrame(wipeRAF);cancelAnimationFrame(animRAF);
+  if(RM){done&&done();return;}const t0=performance.now();
+  (function t(n){let p=Math.min(1,(n-t0)/dur);p=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;setClip(a+(z-a)*p);
+    if(p<1)wipeRAF=requestAnimationFrame(t);else done&&done();})(t0);}
 function wipe(s){const b=svg.viewBox.baseVal;if(RM){full(s);return;}cancelAnimationFrame(wipeRAF);
   const a=s?b.x+b.width+4:b.x-4,z=s?b.x-4:b.x+b.width+4,t0=performance.now();svg.classList.add('wiping');
   (function t(n){let p=Math.min(1,(n-t0)/650);p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;setClip(a+(z-a)*p);if(p<1)wipeRAF=requestAnimationFrame(t);else{svg.classList.remove('wiping');full(s);}})(t0);}
@@ -675,7 +689,10 @@ document.getElementById('togU').addEventListener('click',e=>{e.stopPropagation()
 document.getElementById('togS').addEventListener('click',e=>{e.stopPropagation();if(!san){if(cur&&!sel[cur])toggle(cur,true);setState(true,true);renderDetail(true);}});
 function pick(k){mark();const first=!cur;cur=k;
   svg.classList.add('zoomed');ORDER.forEach(o=>svg.classList.remove('z-'+o));svg.classList.add('z-'+k);root.classList.add('zoomed');
-  setState(true,false);
+  if(first&&!RM){san=true;compose();
+    document.getElementById('togU').classList.remove('on');document.getElementById('togS').classList.add('on');document.getElementById('hxTog').classList.add('san');
+    slideClip(split,FULL()[0]-10,620,()=>{if(cur)full(true);});}
+  else setState(true,false);
   const tv=fit(D[k].box);animVB(tv);sizeBadges(tv[2]);
   renderDetail();
   if(innerWidth<=600&&first){const top=root.getBoundingClientRect().top+scrollY-12;scrollTo({top,behavior:RM?'auto':'smooth'});}
@@ -702,12 +719,15 @@ function renderDetail(soft){const k=cur,d=D[k],i=ZO.indexOf(k);
 }
 function reset(){if(!cur)return;cur=null;san=false;compose();
   svg.classList.remove('zoomed');ORDER.forEach(o=>svg.classList.remove('z-'+o));root.classList.remove('zoomed');
-  animVB(FULL());setSplit(split);
+  animVB(FULL());
+  const b=svg.viewBox.baseVal,back=split;
+  if(RM)setSplit(back);else slideClip(b.x-10,back,820,()=>{if(!cur)setSplit(back);});
   renderList();}
 document.getElementById('hxBack').addEventListener('click',reset);
 document.getElementById('cdX').addEventListener('click',reset);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')reset();});
 
-applyFull();addEventListener('resize',()=>{applyFull();if(cur){const tv=fit(D[cur].box);svg.setAttribute('viewBox',tv.join(' '));sizeBadges(tv[2]);}});
+let lastW=innerWidth;applyFull();addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;applyFull();if(cur){const tv=fit(D[cur].box);svg.setAttribute('viewBox',tv.join(' '));sizeBadges(tv[2]);}});
 renderList();compose();setSplit(400);
+new IntersectionObserver(es=>svg.classList.toggle('ruhig',!es[0].isIntersecting)).observe(svg);
 })();

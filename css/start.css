@@ -707,3 +707,7 @@ section{padding:var(--pad) 0;position:relative;overflow-x:clip}
 /* EEE-Logo mit Telefon und Mail mobil mittig (08.12.2026) */
 .hero-contact{justify-content:center;gap:1.4rem}
 .hero-contact-info{flex:0 1 auto}
+
+/* Interaktives Haus: Animationen ruhen außerhalb des Bildschirms und während der Zoomfahrt */
+.hx .hx-svg.ruhig *,.hx .hx-svg.moving *{animation-play-state:paused!important}
+.hx .hx-svg.moving .halo,.hx .hx-svg.moving .cone{filter:none}
