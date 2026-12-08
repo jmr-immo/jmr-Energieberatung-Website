@@ -537,7 +537,7 @@ const lL=document.getElementById('lblL'),lR=document.getElementById('lblR');
 if(!PICK){lL.textContent='UNSANIERT';lR.textContent='SANIERT';}
 const EDGE=22; // Abstand des Griffs zum Bildrand (Einheiten)
 function lim(){const f=FULL();return [f[0]+EDGE,f[0]+f[2]-EDGE];}
-let split=400,cur=null,san=false,vbRAF=null,wipeRAF=null;
+let split=400,cur=null,san=false,vbRAF=null,wipeRAF=null,swayTok=0;
 const sel=Object.fromEntries(ORDER.map(k=>[k,true]));
 
 /* ---------- Urzustand rechts als Kopie (für nicht gewählte Maßnahmen) ---------- */
@@ -624,9 +624,25 @@ function applyFull(){const f=FULL();svg.style.setProperty('--ar',f[2]/f[3]);
 // Bei langen Wegen auf ähnlicher Zoomstufe kurz etwas herauszoomen. Wird eine Fahrt unterbrochen,
 // geht die neue ohne erneutes Anfahren weiter (kein Ruckeln beim schnellen Weiterklicken).
 let vbBusy=false;
-function animVB(to){const b=svg.viewBox.baseVal,from=[b.x,b.y,b.width,b.height];
+// Handy: Zoomfahrt als CSS-Transform (läuft auf der Grafikkarte), danach wird der viewBox gesetzt und scharf gerechnet
+const MOB=()=>innerWidth<=600;
+function animVBcss(to,done){
+  if(svg._end)svg._end();
+  const b=svg.viewBox.baseVal,from=[b.x,b.y,b.width,b.height],Wpx=svg.clientWidth;
+  if(RM||!Wpx){svg.setAttribute('viewBox',to.join(' '));done&&done();return;}
+  const tf=(a,z)=>{const k=Wpx/a[2],sc=a[2]/z[2];return `translate(${-(z[0]-a[0])*k*sc}px,${-(z[1]-a[1])*k*sc}px) scale(${sc})`;};
+  const zin=to[2]<=from[2];
+  svg.classList.add('moving');svg.style.transformOrigin='0 0';svg.style.transition='none';
+  if(zin){svg.style.transform='none';}else{svg.setAttribute('viewBox',to.join(' '));svg.style.transform=tf(to,from);}
+  void svg.getBoundingClientRect();
+  svg.style.transition='transform .72s cubic-bezier(.65,0,.35,1)';
+  svg.style.transform=zin?tf(from,to):'none';
+  let fertig=false;const end=e=>{if(e&&e.type==='transitionend'&&(e.target!==svg||e.propertyName!=='transform'))return;if(fertig)return;fertig=true;clearTimeout(svg._tm);svg.removeEventListener('transitionend',end);svg._end=null;
+    svg.style.transition='none';svg.setAttribute('viewBox',to.join(' '));svg.style.transform='';svg.classList.remove('moving');done&&done();};
+  svg._end=end;svg.addEventListener('transitionend',end);svg._tm=setTimeout(end,900);}
+function animVB(to,done){if(MOB())return animVBcss(to,done);const b=svg.viewBox.baseVal,from=[b.x,b.y,b.width,b.height];
   cancelAnimationFrame(vbRAF);
-  if(RM){svg.setAttribute('viewBox',to.join(' '));return;}
+  if(RM){svg.setAttribute('viewBox',to.join(' '));done&&done();return;}
   const inter=vbBusy;vbBusy=true;svg.classList.add('moving');
   const lw=Math.log(to[2]/from[2]),lh=Math.log(to[3]/from[3]),geo=Math.abs(lw)>.18;
   const c0=[from[0]+from[2]/2,from[1]+from[3]/2],c1=[to[0]+to[2]/2,to[1]+to[3]/2];
@@ -639,7 +655,7 @@ function animVB(to){const b=svg.viewBox.baseVal,from=[b.x,b.y,b.width,b.height];
     const q=geo?(from[2]-w)/(from[2]-to[2]):p;
     const cx=c0[0]+(c1[0]-c0[0])*q,cy=c0[1]+(c1[1]-c0[1])*q,W=w*k,H=h*k;
     svg.setAttribute('viewBox',`${cx-W/2} ${cy-H/2} ${W} ${H}`);
-    if(p<1)vbRAF=requestAnimationFrame(tick);else{svg.setAttribute('viewBox',to.join(' '));vbBusy=false;svg.classList.remove('moving');}})(t0);}
+    if(p<1)vbRAF=requestAnimationFrame(tick);else{svg.setAttribute('viewBox',to.join(' '));vbBusy=false;svg.classList.remove('moving');done&&done();}})(t0);}
 
 /* ---------- Regler ---------- */
 function setClip(x){cL.setAttribute('width',x+200);cR.setAttribute('x',x);cR.setAttribute('width',1000-x);divLine.setAttribute('x1',x);divLine.setAttribute('x2',x);}
@@ -649,7 +665,7 @@ function setSplit(x){const [a,b]=lim();split=Math.max(a,Math.min(b,x));setClip(s
   {const [a,b]=lim();divider.setAttribute('aria-valuenow',Math.round((split-a)/(b-a)*100));}}
 function full(s){if(s){cL.setAttribute('width',0);cR.setAttribute('x',-200);cR.setAttribute('width',1200);}else{cL.setAttribute('width',1200);cR.setAttribute('x',1200);cR.setAttribute('width',0);}}
 function toX(cx){const r=svg.getBoundingClientRect(),b=svg.viewBox.baseVal;return b.x+(cx-r.left)/r.width*b.width;}
-let drag=false,touched=false,pend=null,moved=false,downX=0;function mark(){touched=true;cancelAnimationFrame(animRAF);}
+let drag=false,touched=false,pend=null,moved=false,downX=0;function mark(){touched=true;swayTok++;cancelAnimationFrame(animRAF);}
 let animRAF=null;
 function queue(x){pend=x;if(!queue.r)queue.r=requestAnimationFrame(()=>{queue.r=null;if(pend!==null)setSplit(pend);pend=null;});}
 let downY=0,tapOnly=false;
@@ -671,8 +687,11 @@ svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',e
 divider.addEventListener('keydown',e=>{if(cur)return;if(e.key==='ArrowLeft'){mark();setSplit(split-20);e.preventDefault();}if(e.key==='ArrowRight'){mark();setSplit(split+20);e.preventDefault();}});
 svg.addEventListener('click',e=>{if(cur&&!e.target.closest('.hot'))reset();});
 function animSplit(to){cancelAnimationFrame(animRAF);if(RM){setSplit(to);return;}const from=split,t0=performance.now();(function t(n){let p=Math.min(1,(n-t0)/380);p=1-Math.pow(1-p,3);setSplit(from+(to-from)*p);if(p<1)animRAF=requestAnimationFrame(t);})(t0);}
-(function sway(){if(RM)return;let t0=null;function tick(t){if(touched||cur)return;if(t0===null)t0=t;const d=t-t0;if(d>8400){setSplit(400);return;}setSplit(400+16*Math.sin(d/4200*Math.PI*2));animRAF=requestAnimationFrame(tick);}
-  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){requestAnimationFrame(tick);io.disconnect();}},{threshold:.4});io.observe(svg);})();
+// Regler pendelt zweimal sanft hin und her: beim ersten Sichtkontakt und nach jedem Zurück aus der Nahansicht
+function sway(){if(RM)return;const tok=++swayTok,c=split;let t0=null;
+  function tick(t){if(tok!==swayTok||cur)return;if(t0===null)t0=t;const d=t-t0;if(d>8400){setSplit(c);return;}setSplit(c+16*Math.sin(d/4200*Math.PI*2));animRAF=requestAnimationFrame(tick);}
+  animRAF=requestAnimationFrame(tick);}
+{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!touched)sway();io.disconnect();}},{threshold:.4});io.observe(svg);}
 
 /* ---------- Zoom & Detail ---------- */
 // Regler gleitet zur Seite statt zu springen (Hineinzoomen: ganz saniert, Zurück: wieder zur alten Stelle)
@@ -691,11 +710,13 @@ function pick(k){mark();const first=!cur;cur=k;
   svg.classList.add('zoomed');ORDER.forEach(o=>svg.classList.remove('z-'+o));svg.classList.add('z-'+k);root.classList.add('zoomed');
   if(first&&!RM){san=true;compose();
     document.getElementById('togU').classList.remove('on');document.getElementById('togS').classList.add('on');document.getElementById('hxTog').classList.add('san');
-    slideClip(split,FULL()[0]-10,620,()=>{if(cur)full(true);});}
+    if(MOB()){slideClip(split,FULL()[0]-10,320,()=>{if(cur===k){full(true);const tv=fit(D[k].box);animVB(tv);sizeBadges(tv[2]);}});}
+    else slideClip(split,FULL()[0]-10,620,()=>{if(cur)full(true);});}
   else setState(true,false);
-  const tv=fit(D[k].box);animVB(tv);sizeBadges(tv[2]);
+  if(!(first&&!RM&&MOB())){const tv=fit(D[k].box);animVB(tv);sizeBadges(tv[2]);}
   renderDetail();
-  if(innerWidth<=600&&first){const top=root.getBoundingClientRect().top+scrollY-12;scrollTo({top,behavior:RM?'auto':'smooth'});}
+  if(MOB()&&first){const hd=document.getElementById('nav'),hh=hd?hd.getBoundingClientRect().height:64;
+    const top=root.getBoundingClientRect().top+scrollY-hh-8;scrollTo({top,behavior:RM?'auto':'smooth'});}
 }
 function renderDetail(soft){const k=cur,d=D[k],i=ZO.indexOf(k);
   const txt=san?d.s:d.u;
@@ -719,9 +740,10 @@ function renderDetail(soft){const k=cur,d=D[k],i=ZO.indexOf(k);
 }
 function reset(){if(!cur)return;cur=null;san=false;compose();
   svg.classList.remove('zoomed');ORDER.forEach(o=>svg.classList.remove('z-'+o));root.classList.remove('zoomed');
-  animVB(FULL());
-  const b=svg.viewBox.baseVal,back=split;
-  if(RM)setSplit(back);else slideClip(b.x-10,back,820,()=>{if(!cur)setSplit(back);});
+  const back=split;
+  if(RM){animVB(FULL());setSplit(back);}
+  else if(MOB()){animVB(FULL(),()=>{if(cur)return;const b=svg.viewBox.baseVal;slideClip(b.x-10,back,520,()=>{if(!cur){setSplit(back);sway();}});});}
+  else{animVB(FULL());const b=svg.viewBox.baseVal;slideClip(b.x-10,back,820,()=>{if(!cur){setSplit(back);sway();}});}
   renderList();}
 document.getElementById('hxBack').addEventListener('click',reset);
 document.getElementById('cdX').addEventListener('click',reset);
