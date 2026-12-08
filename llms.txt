@@ -46,6 +46,11 @@ Nachweise & Berechnungen:
 - [Nichtwohngebäude (Übersicht)](https://jmr-energieberatung.de/nichtwohngebaeude/): Energieberatung, Förderung und gesetzliche Pflichten für Büro, Praxis, Handel, Halle, Hotel, Schule, Vereinsheim und kommunale Gebäude im Saarland.
 - [Energieberatung für Nichtwohngebäude](https://jmr-energieberatung.de/energieberatung-nichtwohngebaeude/): BAFA EBN Modul 2, Bilanz nach DIN V 18599, Zuschuss 50 % des Honorars, bis 850 / 2.500 / 4.000 € je nach Nettogrundfläche. Antragsberechtigt sind Eigentümer (Unternehmen, Freiberufler, Kommunen, gemeinnützige Organisationen), nicht Mieter. Anträge sind nach heutigem Stand bis 31.12.2026 möglich, eine Nachfolgeregelung ist noch nicht bekannt.
 - [BEG Nichtwohngebäude](https://jmr-energieberatung.de/beg-nichtwohngebaeude/): Einzelmaßnahmen 15 % Zuschuss (BAFA), Heizung 30 % Zuschuss (KfW 522, Kommunen 422), Effizienzgebäude 70/55/40 EE mit KfW-Kredit 263 und Tilgungszuschuss je nach Stufe und Boni, für Kommunen Zuschuss.
+- [Leistungen Nichtwohngebäude](https://jmr-energieberatung.de/leistungen-nichtwohngebaeude/): Überblick über Beratung, Sanierung, Anlagentechnik und Neubau für Nichtwohngebäude.
+- [Einzelmaßnahmen Nichtwohngebäude](https://jmr-energieberatung.de/einzelmassnahmen-nichtwohngebaeude/): BAFA-Zuschuss 15 % für Hülle, Lüftung, Gebäudeautomation und Kühlung, bis 500 € je m² Nettogrundfläche und Jahr.
+- [Heizung Nichtwohngebäude](https://jmr-energieberatung.de/heizung-nichtwohngebaeude/): KfW-Zuschuss 30 % (522, Kommunen 422) für Heizungen auf Basis erneuerbarer Energien.
+- [Effizienzgebäude](https://jmr-energieberatung.de/effizienzgebaeude-nichtwohngebaeude/): KfW-Kredit 263 bis 2.000 € je m² mit Tilgungszuschuss, Zuschuss für Kommunen.
+- [Klimafreundlicher Neubau Nichtwohngebäude](https://jmr-energieberatung.de/neubau-nichtwohngebaeude/): KfW-Kredit 299 bis 1.500 bzw. 2.000 € je m², Zuschuss 499 für Kommunen, Ökobilanz und QNG.
 - Jérôme Marquart ist seit 02.12.2026 in der Energieeffizienz-Expertenliste auch für Nichtwohngebäude eingetragen: Energieberatung für Nichtwohngebäude, BEG Nichtwohngebäude, Klimafreundlicher Neubau Nichtwohngebäude mit Zusatzqualifikation LCA.
 
 ## Leistungen
