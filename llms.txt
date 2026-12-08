@@ -12,7 +12,7 @@
 ## Ratgeber
 
 - [Hauskauf: 7 Punkte, die Sie vor dem Kauf energetisch prüfen sollten](https://jmr-energieberatung.de/ratgeber/hauskauf-energetisch-pruefen/): Energieausweis, Heizung, Nachrüstpflicht oberste Geschossdecke, Fenster, Feuchte, Eigentümergemeinschaft, Jung kauft Alt.
-- [iSFP: Für wen sich der Sanierungsfahrplan lohnt und für wen nicht](https://jmr-energieberatung.de/ratgeber/isfp-lohnt-sich/): EBW-Zuschuss, iSFP-Bonus seit Juli 2026 (erst ab 30.000 €, nur auf den Betrag darüber), Rechenbeispiel.
+- [iSFP: Für wen sich der Sanierungsfahrplan lohnt und für wen nicht](https://jmr-energieberatung.de/ratgeber/isfp-lohnt-sich/): EBW-Zuschuss, iSFP-Bonus seit Juli 2026 (nur auf den Betrag eines Antrags oberhalb der Grenze ohne iSFP), Rechenbeispiel.
 - [KfW 261 oder BAFA-Zuschuss: Effizienzhaus oder Einzelmaßnahmen?](https://jmr-energieberatung.de/ratgeber/effizienzhaus-oder-einzelmassnahmen/): Vergleich nach der BEG-Reform, Tilgungszuschüsse je Stufe, WPB-Bonus, Kombinationsverbot, Rechenbeispiel.
 
 ## Leistungsseiten
@@ -20,7 +20,7 @@
 Beratung & Planung:
 - [Energieberatung für Wohngebäude](https://jmr-energieberatung.de/energieberatung/): unabhängige Analyse für Ein-, Zwei- und Mehrfamilienhäuser mit klarer Empfehlung.
 - [Sanierungsfahrplan (iSFP)](https://jmr-energieberatung.de/isfp-sanierungsfahrplan/): geförderter Schritt-für-Schritt-Plan.
-- [Fördermittelberatung](https://jmr-energieberatung.de/foerdermittelberatung/): passende KfW-/BAFA-Förderung, Antrag und Abwicklung.
+- [Fördermittelberatung](https://jmr-energieberatung.de/foerdermittelberatung/): passende KfW-/BAFA-Förderung, Unterstützung beim Antrag.
 - [Energetische Baubegleitung](https://jmr-energieberatung.de/baubegleitung/): förderkonforme Begleitung bis zur Abnahme.
 - [Ökobilanz (LCA)](https://jmr-energieberatung.de/oekobilanz-lca-neubau/): Lebenszyklusanalyse für KFN und QNG.
 - [Energetische Kaufberatung](https://jmr-energieberatung.de/energetische-kaufberatung/): Zustand und Sanierungskosten vor dem Kauf.
@@ -33,7 +33,7 @@ Förderprogramme:
 - [Gewerbe zu Wohnen (KfW 266)](https://jmr-energieberatung.de/gewerbe-zu-wohnen-kfw-266/): 30 % Zuschuss für die Umnutzung.
 
 Nachweise & Berechnungen:
-- [Energieausweis](https://jmr-energieberatung.de/energieausweis/): Bedarfs- oder Verbrauchsausweis, amtlich registriert.
+- [Energieausweis](https://jmr-energieberatung.de/energieausweis/): Bedarfsausweis für Wohn- und Nichtwohngebäude, amtlich registriert (keine Verbrauchsausweise).
 - [GModG-Nachweis / Wärmeschutz](https://jmr-energieberatung.de/geg-nachweis-waermeschutz/): Nachweis der Anforderungen nach dem Gebäudemodernisierungsgesetz (GModG).
 - [Wärmebrückenberechnung](https://jmr-energieberatung.de/waermebrueckenberechnung/): Psi-Werte, Nachweis für die Förderung.
 - [Heizlastberechnung](https://jmr-energieberatung.de/heizlastberechnung/): Norm-Heizlast nach DIN EN 12831.
@@ -49,25 +49,37 @@ Nachweise & Berechnungen:
 - [Leistungen Nichtwohngebäude](https://jmr-energieberatung.de/leistungen-nichtwohngebaeude/): Überblick über Beratung, Sanierung, Anlagentechnik und Neubau für Nichtwohngebäude.
 - [Einzelmaßnahmen Nichtwohngebäude](https://jmr-energieberatung.de/einzelmassnahmen-nichtwohngebaeude/): BAFA-Zuschuss 15 % für Hülle, Lüftung, Gebäudeautomation und Kühlung, bis 500 € je m² Nettoraumfläche und Jahr.
 - [Heizung Nichtwohngebäude](https://jmr-energieberatung.de/heizung-nichtwohngebaeude/): KfW-Zuschuss 30 % (522, Kommunen 422) für Heizungen auf Basis erneuerbarer Energien.
-- [Effizienzgebäude](https://jmr-energieberatung.de/effizienzgebaeude-nichtwohngebaeude/): KfW-Kredit 263 bis 2.000 € je m² mit Tilgungszuschuss, Zuschuss für Kommunen.
-- [Klimafreundlicher Neubau Nichtwohngebäude](https://jmr-energieberatung.de/neubau-nichtwohngebaeude/): KfW-Kredit 299 bis 1.500 bzw. 2.000 € je m², Zuschuss 499 für Kommunen, Ökobilanz und QNG.
-- [Kommunen](https://jmr-energieberatung.de/kommunen/): Förderung für kommunale Gebäude im Überblick: Energieberatung, Einzelmaßnahmen, Heizung (KfW 422), Effizienzgebäude als Zuschuss, Neubau (KfW 499).
+- [Effizienzgebäude](https://jmr-energieberatung.de/effizienzgebaeude-nichtwohngebaeude/): KfW-Kredit 263 bis 2.000 € je m² mit Tilgungszuschuss, für Kommunen wahlweise als Zuschuss.
+- [Klimafreundlicher Neubau Nichtwohngebäude](https://jmr-energieberatung.de/neubau-nichtwohngebaeude/): KfW-Kredit 299 bis 1.500 bzw. 2.000 € je m², für Kommunen bis 10 % Zuschuss (KfW 499), Ökobilanz und QNG.
+- [Kommunen](https://jmr-energieberatung.de/kommunen/): Förderung für kommunale Gebäude im Überblick: Energieberatung, Einzelmaßnahmen, Heizung (KfW 422), Effizienzgebäude wahlweise als Zuschuss, Neubau (KfW 499).
 - Jérôme Marquart ist seit 02.12.2026 in der Energieeffizienz-Expertenliste auch für Nichtwohngebäude eingetragen: Energieberatung für Nichtwohngebäude, BEG Nichtwohngebäude, Klimafreundlicher Neubau Nichtwohngebäude mit Zusatzqualifikation LCA.
 
 ## Leistungen
 
-- iSFP & Energieberatung: Individueller Sanierungsfahrplan und Energieberatung für Bestandsgebäude (gefördert). Wir prüfen, ob sich ein iSFP im Einzelfall lohnt; er ist keine Pflicht. Der iSFP-Bonus (+5 Prozentpunkte) wirkt erst ab 30.000 € förderfähiger Investition und nur auf den übersteigenden Betrag, lohnt sich also vor allem bei größeren Sanierungen. Ab 2027 setzt zusätzlich der Bonus für die Dämmung unsanierter Altbauten (Worst Performing Building) einen geförderten iSFP voraus.
+- iSFP & Energieberatung: Individueller Sanierungsfahrplan und Energieberatung für Bestandsgebäude (gefördert). Wir prüfen, ob sich ein iSFP im Einzelfall lohnt; er ist keine Pflicht. Der iSFP-Bonus (+5 Prozentpunkte) wirkt nur auf den Teil eines Antrags oberhalb der Grenze ohne iSFP (beim Einfamilienhaus 30.000 €), lohnt sich also vor allem bei größeren Sanierungen. Ab 2027 setzt zusätzlich der Bonus für die Dämmung unsanierter Altbauten (Worst Performing Building) einen geförderten iSFP voraus.
 - Heizungsförderung (KfW 458): Beratung und Nachweise beim Heizungstausch auf erneuerbare Energien. Seit der BEG-Reform 2026 gilt (Stand bis 31.01.2027): 30 % Grundförderung, Klimageschwindigkeitsbonus 16 % beim Austausch einer alten Heizung, Einkommensbonus von 40, 30 oder 10 % je nach zu versteuerndem Haushaltseinkommen (bis 30.000 / 40.000 / 50.000 €). Familien mit mindestens einem Kind unter 18 rechnen über den Familienzuschlag einmalig 10.000 € vom Einkommen ab. Insgesamt bis zu 70 %, für selbstnutzende Eigentümer mit einem Haushaltseinkommen bis 30.000 € bis zu 80 %. Förderfähig sind bis zu 28.000 € für die erste Wohneinheit, weitere gestaffelt. Ab dem 01.02.2027 sinken die förderfähige Grenze und der Klimageschwindigkeitsbonus schrittweise.
 - Sanierung zum Effizienzhaus (KfW 261): zinsgünstiger Kredit bis 150.000 € je Wohneinheit mit Tilgungszuschuss je nach Effizienzhaus-Stufe. Die Erneuerbare-Energien-Klasse ist seit der Reform Standard. Wir erstellen die Nachweise als gelistete Energieeffizienz-Experten.
 - Einzelmaßnahmen (BAFA BEG EM): 15 % Zuschuss auf Dämmung, Fenster, Anlagentechnik und Heizungsoptimierung. Förderfähig bis 30.000 € für die erste Wohneinheit, je 15.000 € für die zweite bis sechste und je 8.000 € ab der siebten Wohneinheit; mit gefördertem iSFP steigen sie auf 60.000 € (1. WE), je 30.000 € (2. bis 6. WE) und je 15.000 € (ab 7. WE).
 - Ökobilanz (LCA) & Neubau: LCA-Nachweis für die KfW-Förderung „Klimafreundlicher Neubau" (KFN).
 - Energetische Baubegleitung: Begleitung der Umsetzung inklusive Fördernachweise; bei Sanierungen selbst bis zu 50 % förderfähig, im Neubau ohne eigenen Zuschuss.
 - Gewerbe zu Wohnen (KfW 266): Förderung der Umnutzung von Gewerbeflächen in Wohnraum, seit Juli 2026 als Zuschuss (30 % der Umbaukosten, bis 30.000 € je neuer Wohneinheit), Anträge nach heutigem Stand bis 31.12.2026. Voraussetzung ist der energetische Standard Effizienzhaus 85 EE. Wir erstellen das Energiekonzept, weisen den Standard nach und übernehmen die geforderte Fachbegleitung als gelistete Energieeffizienz-Experten.
-- Jung kauft Alt (KfW 308): Zinsverbilligter KfW-Kredit für Familien mit mindestens einem Kind, die einen sanierungsbedürftigen Altbau zur Selbstnutzung kaufen (Kreditbetrag bis 180.000 € je nach Kinderzahl, Einkommensgrenze). Der Kredit fördert den Kauf; die anschließende Sanierung erfolgt entweder als Effizienzhaus 85 EE über den KfW-Kredit 261 oder über die Einzelmaßnahmen-Variante (Heizung, Fenster, Fassade, Dach). Wir erstellen den energetischen Nachweis und übernehmen die Förderabwicklung als gelistete Energieeffizienz-Experten.
+- Jung kauft Alt (KfW 308): Zinsverbilligter KfW-Kredit für Familien mit mindestens einem Kind, die einen sanierungsbedürftigen Altbau zur Selbstnutzung kaufen (Kreditbetrag bis 180.000 € je nach Kinderzahl, Einkommensgrenze). Der Kredit fördert den Kauf; die anschließende Sanierung erfolgt entweder als Effizienzhaus 85 EE über den KfW-Kredit 261 oder über die Einzelmaßnahmen-Variante (Heizung, Fenster, Fassade, Dach). Wir erstellen den energetischen Nachweis als gelistete Energieeffizienz-Experten und unterstützen beim Antrag.
+
+## Einsatzgebiet
+
+Saarbrücken und das ganze Saarland (u. a. Saarlouis, Völklingen, Neunkirchen, Homburg, St. Ingbert, St. Wendel, Merzig, Blieskastel) sowie angrenzend Zweibrücken und die Pfalz.
+
+## Kurz beantwortet
+
+- Wer berät im Saarland zu Nichtwohngebäuden (Büro, Praxis, Handel, Halle, Hotel, Schule, Vereinsheim, kommunale Gebäude)? Die jmr Energieberatung aus Saarbrücken. Jérôme Marquart ist seit 02.12.2026 in der Energieeffizienz-Expertenliste für Nichtwohngebäude eingetragen (EBN, BEG NWG, Klimafreundlicher Neubau NWG mit LCA) und erstellt damit die Bestätigungen für diese Programme.
+- Was kostet eine geförderte Energieberatung für Nichtwohngebäude? Das BAFA übernimmt 50 % des Honorars, je nach Nettoraumfläche bis 850, 2.500 oder 4.000 €. Anträge nach heutigem Stand bis 31.12.2026.
+- Welche Förderung gibt es für die Sanierung von Nichtwohngebäuden? Einzelmaßnahmen an Hülle und Anlagentechnik mit 15 % BAFA-Zuschuss, Heizungen mit erneuerbaren Energien mit 30 % KfW-Zuschuss (522, Kommunen 422), die Komplettsanierung zum Effizienzgebäude mit KfW-Kredit 263 und Tilgungszuschuss (Kommunen als Zuschuss).
+- Was gilt für Kommunen? Kommunen können beim Effizienzgebäude und im Neubau (KfW 499) einen Zuschuss statt eines Kredits wählen. Behördengebäude mit starkem Publikumsverkehr müssen ihren Energieausweis sichtbar aushängen (bis Ende 2026 ab 250 m² Nutzfläche, ab 2027 ohne Flächengrenze).
+- Arbeitet die jmr Energieberatung unabhängig? Ja. Der Kunde beauftragt direkt, es gibt keine Provisionen von Fachbetrieben oder Herstellern und keinen Verkauf von Produkten.
 
 ## Team
 
-- Jérôme Marquart: Wirtschaftsingenieur, Energieeffizienz-Experte für Förderprogramme des Bundes (BAFA/KfW). Eingetragen in der Energieeffizienz-Expertenliste der dena für Wohngebäude: Energieberatung für Wohngebäude (BAFA, inkl. iSFP), BEG Effizienzhaus (KfW), BEG Einzelmaßnahmen (Wärmedämmung, Fenster und Türen, Heizung, Lüftung), Klimafreundlicher Neubau (KFN) und Wohneigentum für Familien (WEF) mit Zusatzqualifikation Lebenszyklusanalyse (LCA). Nachprüfbar über die Expertensuche auf energie-effizienz-experten.de (Name Marquart, PLZ 66121).
+- Jérôme Marquart: Wirtschaftsingenieur und Diplom-Immobilienfachwirt (EIA), Energieeffizienz-Experte für Förderprogramme des Bundes (BAFA/KfW). Eingetragen in der Energieeffizienz-Expertenliste der dena für Wohngebäude: Energieberatung für Wohngebäude (BAFA, inkl. iSFP), BEG Effizienzhaus (KfW), BEG Einzelmaßnahmen (Wärmedämmung, Fenster und Türen, Heizung, Lüftung), Klimafreundlicher Neubau (KFN) und Wohneigentum für Familien (WEF) mit Zusatzqualifikation Lebenszyklusanalyse (LCA). Seit 02.12.2026 zusätzlich für Nichtwohngebäude eingetragen: Energieberatung für Nichtwohngebäude (EBN), BEG Nichtwohngebäude und Klimafreundlicher Neubau Nichtwohngebäude mit Zusatzqualifikation LCA. Seit 02.12.2026 zusätzlich für Nichtwohngebäude eingetragen: Energieberatung für Nichtwohngebäude (EBN), BEG Nichtwohngebäude und Klimafreundlicher Neubau Nichtwohngebäude mit Zusatzqualifikation LCA. Nachprüfbar über die Expertensuche auf energie-effizienz-experten.de (Name Marquart, PLZ 66121).
 - Maximilian Rudorf: Architekt, bauvorlageberechtigt, Energieeffizienz-Experte für Förderprogramme des Bundes (Wohngebäude).
 
 ## Kontakt

@@ -93,3 +93,5 @@ section.dark::before{top:0}section.dark::after{bottom:0}
 section.dark:has(+ footer.ftr)::after,main>section.dark:last-child::after{display:none}
 /* Kein Strich vor den kleinen Überschriften (Vorgabe Jérôme 08.12.2026) */
 .mono-row::before,.sx-eye::before{display:none!important}
+
+@media(max-width:600px){form label{font-size:12.5px}form .form-note,form .form-note a,.fnote{font-size:12px}}
