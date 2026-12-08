@@ -28,7 +28,7 @@
     kfw266:function(k,n){var cap=n*100000,f=Math.min(k,cap),z=Math.min(f*.30,300000);
       return{lo:z,hi:z,satz:'30 %',cap:'Förderfähig bis 100.000 € je neuer Wohneinheit, höchstens 300.000 € Zuschuss je Unternehmen.'};},
     nwgEm:function(k,a){var cap=a*500;var z=Math.min(k,cap)*.15;
-      return{lo:z,hi:z,satz:'15 %',cap:'Förderfähig bis 500 € je m² Nettogrundfläche und Kalenderjahr, hier '+eur(cap)+'.'};},
+      return{lo:z,hi:z,satz:'15 %',cap:'Förderfähig bis 500 € je m² Nettoraumfläche und Kalenderjahr, hier '+eur(cap)+'.'};},
     nwgHzg:function(k,a){var cap=28000+197*Math.max(0,Math.min(a,400)-150)+118*Math.max(0,Math.min(a,1000)-400)+79*Math.max(0,a-1000);var z=Math.min(k,cap)*.30;
       return{lo:z,hi:z,satz:'30 %',cap:'Förderfähig bis '+eur(cap)+' je Gebäude (gestaffelt nach Fläche, Stand bis 31.01.2027).'};}
   };
