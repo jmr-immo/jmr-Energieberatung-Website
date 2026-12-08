@@ -688,8 +688,8 @@ divider.addEventListener('keydown',e=>{if(cur)return;if(e.key==='ArrowLeft'){mar
 svg.addEventListener('click',e=>{if(cur&&!e.target.closest('.hot'))reset();});
 function animSplit(to){cancelAnimationFrame(animRAF);if(RM){setSplit(to);return;}const from=split,t0=performance.now();(function t(n){let p=Math.min(1,(n-t0)/380);p=1-Math.pow(1-p,3);setSplit(from+(to-from)*p);if(p<1)animRAF=requestAnimationFrame(t);})(t0);}
 // Regler pendelt zweimal sanft hin und her: beim ersten Sichtkontakt und nach jedem Zurück aus der Nahansicht
-function sway(){if(RM)return;const tok=++swayTok,c=split;let t0=null;
-  function tick(t){if(tok!==swayTok||cur)return;if(t0===null)t0=t;const d=t-t0;if(d>8400){setSplit(c);return;}setSplit(c+16*Math.sin(d/4200*Math.PI*2));animRAF=requestAnimationFrame(tick);}
+function sway(){if(RM)return;const tok=++swayTok,c=400;let t0=null;
+  function tick(t){if(tok!==swayTok||cur)return;if(t0===null)t0=t;const d=t-t0;if(svg.classList.contains('ruhig')){animRAF=requestAnimationFrame(tick);return;}setSplit(c+16*Math.sin(d/4200*Math.PI*2));animRAF=requestAnimationFrame(tick);}
   animRAF=requestAnimationFrame(tick);}
 {const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!touched)sway();io.disconnect();}},{threshold:.4});io.observe(svg);}
 
@@ -740,7 +740,7 @@ function renderDetail(soft){const k=cur,d=D[k],i=ZO.indexOf(k);
 }
 function reset(){if(!cur)return;cur=null;san=false;compose();
   svg.classList.remove('zoomed');ORDER.forEach(o=>svg.classList.remove('z-'+o));root.classList.remove('zoomed');
-  const back=split;
+  const back=400;
   if(RM){animVB(FULL());setSplit(back);}
   else if(MOB()){animVB(FULL(),()=>{if(cur)return;const b=svg.viewBox.baseVal;slideClip(b.x-10,back,520,()=>{if(!cur){setSplit(back);sway();}});});}
   else{animVB(FULL());const b=svg.viewBox.baseVal;slideClip(b.x-10,back,820,()=>{if(!cur){setSplit(back);sway();}});}
